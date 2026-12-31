@@ -1,0 +1,11 @@
+# Entrega a placa de vídeo NVIDIA ao modelo local.
+# docker compose -f compose.yaml -f compose.gpu.yaml --profile modelo up -d
+services:
+  modelo:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
