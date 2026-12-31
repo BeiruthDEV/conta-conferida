@@ -100,7 +100,7 @@ services:
 
   # Opcional: sugere o tipo das linhas que o leitor não conhece. Ative com --profile modelo.
   modelo:
-    image: ollama/ollama:0.14.3
+    image: ollama/ollama:0.40.26
     profiles: [modelo]
     volumes: [modelos:/root/.ollama]
     networks: [interna, externa]
