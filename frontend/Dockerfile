@@ -1,4 +1,4 @@
-FROM node:24.19-alpine AS construcao
+FROM node:26.15-alpine AS construcao
 WORKDIR /app
 RUN npm install -g pnpm@11.20.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
