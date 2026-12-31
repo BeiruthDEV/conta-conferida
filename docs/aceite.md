@@ -91,7 +91,7 @@ Gabarito calculado fora do motor, em `backend/testes/dados/casos_auditoria.json`
 | Exclusão dos documentos e derivados | `test_excluir_apaga_pdf_imagens_e_resultados` | Aprovado |
 | Correção cria versão nova | `test_corrigir_cria_versao_nova_e_guarda_a_antiga` | Aprovado |
 | Tarifa nova não muda análise antiga | `test_atualizar_a_tabela_nao_muda_resultado_antigo` | Aprovado |
-| PDF e tela da mesma versão | `test_relatorio_em_pdf_e_a_mesma_versao`; [exemplo](../demonstracao/relatorio-exemplo.pdf) lido página a página | Aprovado |
+| PDF e tela da mesma versão | `test_relatorio_em_pdf_e_a_mesma_versao` | Aprovado |
 | Sem ponto flutuante | `test_a_api_nunca_devolve_dinheiro_em_ponto_flutuante`; nenhuma coluna `real` ou `double precision` no banco | Aprovado |
 | Modelo fora do ar | `test_modelo_fora_do_ar_preserva_o_lote` | Aprovado |
 | Texto do PDF não vira instrução | `test_texto_do_pdf_nunca_vira_instrucao` | Aprovado |
