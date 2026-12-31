@@ -1,0 +1,8 @@
+packages:
+  - "."
+peerDependencyRules:
+  allowedVersions:
+    # Só gera tipos a partir do contrato da API; conferido com a versão fixada.
+    "openapi-typescript>typescript": "6"
+allowBuilds:
+  esbuild: true
