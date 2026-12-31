@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /backend
+    schedule: { interval: weekly }
+    groups: { backend: { patterns: ["*"] } }
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: weekly }
+    groups: { frontend: { patterns: ["*"] } }
+    ignore:
+      # typescript-eslint e jsx-a11y ainda não aceitam estas versões.
+      - { dependency-name: typescript, update-types: ["version-update:semver-major"] }
+      - { dependency-name: eslint, update-types: ["version-update:semver-major"] }
+      - { dependency-name: "@eslint/js", update-types: ["version-update:semver-major"] }
+  - package-ecosystem: docker
+    directories: [/backend, /frontend]
+    schedule: { interval: weekly }
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

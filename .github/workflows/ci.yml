@@ -1,0 +1,76 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults: { run: { working-directory: backend } }
+    services:
+      banco:
+        image: postgres:17.12-alpine
+        env: { POSTGRES_USER: teste, POSTGRES_PASSWORD: teste, POSTGRES_DB: teste }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U teste" --health-interval 3s --health-retries 20
+    env:
+      BANCO_URL_TESTE: postgresql+psycopg://teste:teste@localhost:5432/teste
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { version: "0.14.0", python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-por fonts-dejavu-core
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen ruff format --check .
+      - run: uv run --frozen mypy
+      - run: uv run --frozen lint-imports
+      - run: uv run --frozen bandit -q -r auditoria -ll
+      # O aviso é do ImageMath, que não usamos, e ainda não há versão corrigida. Ver docs/seguranca.md.
+      - run: uv run --frozen pip-audit --ignore-vuln GHSA-rr9w-vmjp-9cg9
+      - run: uv run --frozen pytest
+
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with: { package_json_file: frontend/package.json }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "24", cache: pnpm, cache-dependency-path: frontend/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run contrato && git diff --exit-code src/api/esquema.ts
+      - run: pnpm run lint
+      - run: pnpm exec prettier --check .
+      - run: pnpm run testes
+      - run: pnpm run build
+      - run: pnpm audit --audit-level high
+
+  segredos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }
+      - run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --no-banner --redact
+
+  instalacao:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sh ferramentas/criar-env.sh
+      - run: docker compose up -d --build --wait --wait-timeout 300
+      - run: curl --fail --silent http://localhost:8080/ | grep -q "conta de energia"
+      - run: sh ferramentas/backup.sh && sh ferramentas/restaurar.sh backups/* --substituir-tudo
+      - if: failure()
+        run: docker compose logs --tail 100
