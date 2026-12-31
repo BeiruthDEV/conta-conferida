@@ -12,6 +12,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from auditoria.leitura import light
+from auditoria.leitura.documento import abrir, palavras
 from auditoria.leitura.modelo import ModeloLocal
 from auditoria.leitura.tipos import Campo, ContaLida, LinhaLida, Origem, Palavra
 
@@ -171,6 +172,32 @@ class _Pagina:
                      motivo=MOTIVO)  # fmt: skip
 
 
+ESSENCIAIS = ("competencia", "leitura_anterior", "leitura_atual", "vencimento", "total_impresso")
+
+
+def incompleta(conta: ContaLida) -> bool:
+    """As regras deixaram de achar as cobranças ou algum dado sem o qual nada se confere."""
+    faltam = any(n not in conta.campos or conta.campos[n].valor is None for n in ESSENCIAIS)
+    return faltam or not conta.linhas
+
+
+def texto_da_pagina(dados: bytes, pagina: int) -> str:
+    """Abre o PDF: chame só de dentro do processo isolado de leitura."""
+    _, achadas, _ = palavras(abrir(dados, 200), pagina - 1)
+    return texto_em_linhas(achadas)
+
+
+def completar(conta: ContaLida, texto: str, modelo: ModeloLocal) -> None:
+    """Preenche só o que as regras não leram. Valor lido pelas regras nunca é trocado."""
+    lida, _ = extrair(texto, modelo)
+    for nome, campo in lida.campos.items():
+        atual = conta.campos.get(nome)
+        if campo.valor is not None and (atual is None or atual.valor is None):
+            conta.campos[nome] = campo
+    if not conta.linhas:
+        conta.linhas = lida.linhas
+
+
 def montar(
     cabecalho: Cabecalho, medidor: Medidor, cobrancas: Cobrancas, texto: str
 ) -> tuple[ContaLida, int]:
@@ -197,7 +224,11 @@ def montar(
         posto = item.posto
         if cabecalho.modalidade == "VERDE" and item.tipo in ("DEMANDA", "ULTRAPASSAGEM"):
             posto = "UNICO"  # regra da modalidade: na Verde a demanda não tem horário
-        for nome, valor in (("tipo", item.tipo), ("posto", posto)):
+        fixos: tuple[tuple[str, str], ...] = (("tipo", item.tipo), ("posto", posto))
+        for nome, valor in fixos:
+            proprios[nome] = Campo(valor=valor, origem=Origem.MODELO, revisar=True, motivo=MOTIVO)
+        unidade = "kW" if item.tipo in ("DEMANDA", "ULTRAPASSAGEM", "DEMANDA_REATIVA") else "kWh"
+        for nome, valor in (("unidade", unidade), ("descricao", item.nome)):
             proprios[nome] = Campo(valor=valor, origem=Origem.MODELO, revisar=True, motivo=MOTIVO)
         linhas.append(LinhaLida(numero=n, campos=proprios))
     conta = ContaLida(

@@ -15,7 +15,8 @@ from auditoria.analises import guarda
 from auditoria.analises.servico import marcar_falha, registrar_leitura, reservar_arquivo
 from auditoria.analises.tabelas import Arquivo
 from auditoria.leitura import ContaLida, ErroDeLeitura, Problema, ler_arquivo, pagina_em_png
-from auditoria.leitura.modelo import ModeloLocal, sugerir_tipos
+from auditoria.leitura.assistida import completar, incompleta, texto_da_pagina
+from auditoria.leitura.modelo import ModeloIndisponivel, ModeloLocal, sugerir_tipos
 from auditoria.nucleo.banco import fabrica
 from auditoria.nucleo.config import config
 
@@ -25,7 +26,11 @@ TEMPO_DE_LEITURA_S = 240
 RESERVA_S = 900
 MENSAGEM_FALHA = "Não conseguimos ler este arquivo. Tente de novo ou digite a conta."
 
-Leitura = tuple[list[ContaLida], dict[int, bytes]]
+# Contas, imagens das páginas e, só onde as regras deixaram falta, o texto para o modelo.
+Leitura = (
+    tuple[list[ContaLida], dict[int, bytes], dict[int, str]]
+    | tuple[list[ContaLida], dict[int, bytes]]
+)
 Leitor = Callable[[bytes, int], Leitura]
 
 
@@ -36,7 +41,22 @@ class LeituraInterrompida(Exception):
 def ler_com_imagens(dados: bytes, limite: int) -> Leitura:
     contas = ler_arquivo(dados, limite)
     paginas = {p for c in contas for p in c.paginas}
-    return contas, {p: pagina_em_png(dados, p) for p in paginas}
+    faltando = [c.paginas[0] for c in contas if config().modelo_url and incompleta(c)]
+    textos = {p: texto_da_pagina(dados, p) for p in faltando}
+    imagens = {p: pagina_em_png(dados, p) for p in paginas}
+    return (contas, imagens, textos) if textos else (contas, imagens)
+
+
+def _completar(contas: list[ContaLida], textos: dict[int, str], modelo: ModeloLocal | None) -> None:
+    """Chama o modelo fora do processo isolado: ele só recebe texto, nunca o PDF."""
+    for conta in contas:
+        texto = textos.get(conta.paginas[0])
+        if modelo is None or texto is None:
+            continue
+        try:
+            completar(conta, texto, modelo)
+        except ModeloIndisponivel as erro:
+            registro.warning("modelo_indisponivel", extra={"dados": {"causa": str(erro)}})
 
 
 def _filho(saida: Connection, dados: bytes, limite: int) -> None:
@@ -108,7 +128,8 @@ def _tentar(arquivo_id: uuid.UUID, tentativa: int, leitor: Leitor) -> str:
         return _falhar(arquivo_id, "ERRO", MENSAGEM_FALHA)
     inicio = time.monotonic()
     try:
-        contas, paginas = leitor(guarda.ler(arquivo_id), config().limite_paginas)
+        contas, paginas, *resto = leitor(guarda.ler(arquivo_id), config().limite_paginas)
+        _completar(contas, resto[0] if resto else {}, _modelo())
         sugerir_tipos(contas, _modelo())
         with fabrica()() as s, s.begin():
             arquivo = s.scalar(select(Arquivo).where(Arquivo.id == arquivo_id).with_for_update())
