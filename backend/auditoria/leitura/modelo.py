@@ -51,30 +51,33 @@ class ModeloLocal:
     def __init__(self, endereco: str, nome: str, tempo: float = 60) -> None:
         self.endereco, self.nome, self.tempo = endereco.rstrip("/"), nome, tempo
 
-    def classificar(self, descricoes: list[str]) -> dict[int, str]:
+    def responder[R: BaseModel](
+        self, instrucao: str, conteudo: str, formato: type[R], tokens: int = 2500
+    ) -> R:
+        """Pede uma resposta no formato dado e só devolve o que passar na validação."""
         pedido = {
             "model": self.nome,
             "stream": False,
             "think": False,
-            "format": Resposta.model_json_schema(),
-            "options": {"temperature": 0, "seed": 1, "num_predict": 1200},
+            "format": formato.model_json_schema(),
+            "options": {"temperature": 0, "seed": 1, "num_predict": tokens, "num_ctx": 8192},
             "messages": [
-                {"role": "system", "content": INSTRUCAO},
-                {
-                    "role": "user",
-                    "content": json.dumps(
-                        [{"indice": i, "nome": d[:120]} for i, d in enumerate(descricoes)],
-                        ensure_ascii=False,
-                    ),
-                },
+                {"role": "system", "content": instrucao},
+                {"role": "user", "content": conteudo},
             ],
         }
         try:
             r = httpx.post(f"{self.endereco}/api/chat", json=pedido, timeout=self.tempo)
             r.raise_for_status()
-            resposta = Resposta.model_validate_json(r.json()["message"]["content"])
+            return formato.model_validate_json(r.json()["message"]["content"])
         except (httpx.HTTPError, ValidationError, KeyError, ValueError) as erro:
             raise ModeloIndisponivel(type(erro).__name__) from erro
+
+    def classificar(self, descricoes: list[str]) -> dict[int, str]:
+        conteudo = json.dumps(
+            [{"indice": i, "nome": d[:120]} for i, d in enumerate(descricoes)], ensure_ascii=False
+        )
+        resposta = self.responder(INSTRUCAO, conteudo, Resposta, 1200)
         return {s.indice: s.tipo for s in resposta.itens if s.indice < len(descricoes)}
 
 
