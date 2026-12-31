@@ -1,0 +1,114 @@
+[project]
+name = "auditoria-energia"
+version = "1.0.0"
+description = "Auditoria de faturas de energia da Light, Grupo A, com cálculo reproduzível."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "alembic>=1.14",
+  "argon2-cffi>=23.1",
+  "fastapi>=0.115",
+  "httpx>=0.28",
+  "numpy>=2.5.5",
+  "pillow>=11",
+  "prometheus-client>=0.21",
+  "psycopg[binary]>=3.2",
+  "pydantic>=2.10",
+  "pydantic-settings>=2.7",
+  "pypdfium2>=4.30",
+  "python-multipart>=0.0.18",
+  "reportlab>=4.2",
+  "sqlalchemy>=2.0.36",
+  "uvicorn>=0.34",
+]
+
+[dependency-groups]
+dev = [
+  "bandit>=1.8",
+  "import-linter>=2.1",
+  "mypy>=1.14",
+  "pip-audit>=2.7",
+  "pytest>=8.3",
+  "ruff>=0.9",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+markers = [
+  "privado: usa contas reais guardadas fora do repositório",
+  "banco: precisa de PostgreSQL",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF", "PT", "C4", "DTZ"]
+ignore = ["RUF001", "RUF002", "RUF003", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"testes/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+packages = ["auditoria"]
+
+[[tool.mypy.overrides]]
+module = ["pypdfium2.*", "reportlab.*"]
+ignore_missing_imports = true
+
+[tool.importlinter]
+root_package = "auditoria"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "O motor é puro"
+type = "forbidden"
+source_modules = ["auditoria.motor"]
+forbidden_modules = [
+  "auditoria.analises", "auditoria.contas", "auditoria.leitura", "auditoria.relatorio",
+  "auditoria.tarifas", "auditoria.web", "auditoria.nucleo", "sqlalchemy", "fastapi", "httpx",
+]
+
+# Cada módulo só fala com o outro pelo __init__. `leitura.modelo` também é público: é opcional.
+[[tool.importlinter.contracts]]
+name = "Só a interface pública de analises"
+type = "forbidden"
+allow_indirect_imports = true
+source_modules = ["auditoria.contas", "auditoria.leitura", "auditoria.relatorio", "auditoria.tarifas", "auditoria.motor", "auditoria.nucleo", "auditoria.web", "auditoria.worker"]
+forbidden_modules = ["auditoria.analises.fila", "auditoria.analises.guarda", "auditoria.analises.medicoes", "auditoria.analises.meses", "auditoria.analises.montagem", "auditoria.analises.resultado", "auditoria.analises.rotas", "auditoria.analises.servico", "auditoria.analises.tabelas"]
+
+[[tool.importlinter.contracts]]
+name = "Só a interface pública de contas"
+type = "forbidden"
+allow_indirect_imports = true
+source_modules = ["auditoria.analises", "auditoria.leitura", "auditoria.relatorio", "auditoria.tarifas", "auditoria.motor", "auditoria.nucleo", "auditoria.web", "auditoria.worker"]
+forbidden_modules = ["auditoria.contas.rotas", "auditoria.contas.servico", "auditoria.contas.tabelas"]
+
+[[tool.importlinter.contracts]]
+name = "Só a interface pública de leitura"
+type = "forbidden"
+allow_indirect_imports = true
+source_modules = ["auditoria.analises", "auditoria.contas", "auditoria.relatorio", "auditoria.tarifas", "auditoria.motor", "auditoria.nucleo", "auditoria.web", "auditoria.worker"]
+forbidden_modules = ["auditoria.leitura.conferencia", "auditoria.leitura.documento", "auditoria.leitura.light", "auditoria.leitura.tipos"]
+
+[[tool.importlinter.contracts]]
+name = "Só a interface pública de relatorio"
+type = "forbidden"
+allow_indirect_imports = true
+source_modules = ["auditoria.analises", "auditoria.contas", "auditoria.leitura", "auditoria.tarifas", "auditoria.motor", "auditoria.nucleo", "auditoria.web", "auditoria.worker"]
+forbidden_modules = ["auditoria.relatorio.pdf", "auditoria.relatorio.rotas", "auditoria.relatorio.texto"]
+
+[[tool.importlinter.contracts]]
+name = "Só a interface pública de tarifas"
+type = "forbidden"
+allow_indirect_imports = true
+source_modules = ["auditoria.analises", "auditoria.contas", "auditoria.leitura", "auditoria.relatorio", "auditoria.motor", "auditoria.nucleo", "auditoria.web", "auditoria.worker"]
+forbidden_modules = ["auditoria.tarifas.catalogo", "auditoria.tarifas.importador", "auditoria.tarifas.tabelas"]
+
