@@ -1,0 +1,4786 @@
+{
+ "controles": [
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2024-10",
+   "leitura_anterior": "2024-09-30",
+   "leitura_atual": "2024-10-31",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": true,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "33936"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "4142"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "112"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "34163.90",
+    "aliquota_pis": "0.90",
+    "valor_pis": "307.47",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1421.22",
+    "base_icms": "44952.50",
+    "valor_icms": "10788.60"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "7489.50",
+     "quantidade": "200",
+     "unidade": "kW",
+     "tarifa": "27.02000",
+     "preco": "37.44747375",
+     "base_icms": "7489.50",
+     "aliquota_icms": "24",
+     "icms": "1797.48",
+     "pis_cofins": "288.02"
+    },
+    {
+     "linha": 2,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "27509.25",
+     "quantidade": "34784",
+     "unidade": "kWh",
+     "tarifa": "0.57064",
+     "preco": "0.79085960",
+     "base_icms": "27509.25",
+     "aliquota_icms": "24",
+     "icms": "6602.22",
+     "pis_cofins": "1057.89"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "9953.75",
+     "quantidade": "4245",
+     "unidade": "kWh",
+     "tarifa": "1.69189",
+     "preco": "2.34481889",
+     "base_icms": "9953.75",
+     "aliquota_icms": "24",
+     "icms": "2388.90",
+     "pis_cofins": "382.78"
+    },
+    {
+     "linha": 4,
+     "tipo": "ILUMINACAO_PUBLICA",
+     "posto": "UNICO",
+     "descricao": "Contribuição de iluminação pública",
+     "valor": "60.94"
+    }
+   ],
+   "total_nota": "44952.50",
+   "total_impresso": "45013.44"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2024-11",
+   "leitura_anterior": "2024-10-31",
+   "leitura_atual": "2024-11-30",
+   "subgrupo": "A4",
+   "modalidade": "AZUL",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "PONTA": "150",
+    "FORA_PONTA": "300"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "52100"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "6033"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "PONTA",
+     "valor": "141"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "288"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "47091.63",
+    "aliquota_pis": "0.90",
+    "valor_pis": "423.82",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1959.01",
+    "base_icms": "61962.67",
+    "valor_icms": "14871.04"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "PONTA",
+     "descricao": "Demanda Ativa kW PONTA",
+     "valor": "8034.85",
+     "quantidade": "150",
+     "unidade": "kW",
+     "tarifa": "38.65000",
+     "preco": "53.56568692",
+     "base_icms": "8034.85",
+     "aliquota_icms": "24",
+     "icms": "1928.36",
+     "pis_cofins": "308.99"
+    },
+    {
+     "linha": 2,
+     "tipo": "DEMANDA",
+     "posto": "FORA_PONTA",
+     "descricao": "Demanda Ativa kW FORA_PONTA",
+     "valor": "11234.24",
+     "quantidade": "300",
+     "unidade": "kW",
+     "tarifa": "27.02000",
+     "preco": "37.44747375",
+     "base_icms": "11234.24",
+     "aliquota_icms": "24",
+     "icms": "2696.22",
+     "pis_cofins": "432.02"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "36877.18",
+     "quantidade": "52100",
+     "unidade": "kWh",
+     "tarifa": "0.51072",
+     "preco": "0.70781546",
+     "base_icms": "36877.18",
+     "aliquota_icms": "24",
+     "icms": "8850.52",
+     "pis_cofins": "1418.15"
+    },
+    {
+     "linha": 4,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "5816.40",
+     "quantidade": "6033",
+     "unidade": "kWh",
+     "tarifa": "0.69564",
+     "preco": "0.96409921",
+     "base_icms": "5816.40",
+     "aliquota_icms": "24",
+     "icms": "1395.94",
+     "pis_cofins": "223.67"
+    }
+   ],
+   "total_nota": "61962.67",
+   "total_impresso": "61962.67"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2024-12",
+   "leitura_anterior": "2024-11-30",
+   "leitura_atual": "2024-12-31",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "21007"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "1999"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "210"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "20256.51",
+    "aliquota_pis": "0.90",
+    "valor_pis": "182.31",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "842.67",
+    "base_icms": "26653.30",
+    "valor_icms": "6396.79"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "7863.97",
+     "quantidade": "210",
+     "unidade": "kW",
+     "tarifa": "27.02000",
+     "preco": "37.44747375",
+     "base_icms": "7863.97",
+     "aliquota_icms": "24",
+     "icms": "1887.35",
+     "pis_cofins": "302.42"
+    },
+    {
+     "linha": 2,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "14320.28",
+     "quantidade": "21007",
+     "unidade": "kWh",
+     "tarifa": "0.49187",
+     "preco": "0.68169093",
+     "base_icms": "14320.28",
+     "aliquota_icms": "24",
+     "icms": "3436.87",
+     "pis_cofins": "550.70"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "4469.05",
+     "quantidade": "1999",
+     "unidade": "kWh",
+     "tarifa": "1.61312",
+     "preco": "2.23565022",
+     "base_icms": "4469.05",
+     "aliquota_icms": "24",
+     "icms": "1072.57",
+     "pis_cofins": "171.86"
+    },
+    {
+     "linha": 4,
+     "tipo": "ILUMINACAO_PUBLICA",
+     "posto": "UNICO",
+     "descricao": "Contribuição de iluminação pública",
+     "valor": "60.94"
+    }
+   ],
+   "total_nota": "26653.30",
+   "total_impresso": "26714.24"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-01",
+   "leitura_anterior": "2024-12-31",
+   "leitura_atual": "2025-01-31",
+   "subgrupo": "A4",
+   "modalidade": "AZUL",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "PONTA": "150",
+    "FORA_PONTA": "300"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "61234"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "7001"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "PONTA",
+     "valor": "158"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "315"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "52763.60",
+    "aliquota_pis": "0.90",
+    "valor_pis": "474.87",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "2194.97",
+    "base_icms": "69425.79",
+    "valor_icms": "16662.19"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "PONTA",
+     "descricao": "Demanda Ativa kW PONTA",
+     "valor": "8463.38",
+     "quantidade": "158",
+     "unidade": "kW",
+     "tarifa": "38.65000",
+     "preco": "53.56568692",
+     "base_icms": "8463.38",
+     "aliquota_icms": "24",
+     "icms": "2031.21",
+     "pis_cofins": "325.47"
+    },
+    {
+     "linha": 2,
+     "tipo": "ULTRAPASSAGEM",
+     "posto": "PONTA",
+     "descricao": "Ultrapassagem kW PONTA",
+     "valor": "857.05",
+     "quantidade": "8",
+     "unidade": "kW",
+     "tarifa": "77.30000",
+     "preco": "107.13137383",
+     "base_icms": "857.05",
+     "aliquota_icms": "24",
+     "icms": "205.69",
+     "pis_cofins": "32.96"
+    },
+    {
+     "linha": 3,
+     "tipo": "DEMANDA",
+     "posto": "FORA_PONTA",
+     "descricao": "Demanda Ativa kW FORA_PONTA",
+     "valor": "11795.95",
+     "quantidade": "315",
+     "unidade": "kW",
+     "tarifa": "27.02000",
+     "preco": "37.44747375",
+     "base_icms": "11795.95",
+     "aliquota_icms": "24",
+     "icms": "2831.03",
+     "pis_cofins": "453.62"
+    },
+    {
+     "linha": 4,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "41742.66",
+     "quantidade": "61234",
+     "unidade": "kWh",
+     "tarifa": "0.49187",
+     "preco": "0.68169093",
+     "base_icms": "41742.66",
+     "aliquota_icms": "24",
+     "icms": "10018.24",
+     "pis_cofins": "1605.26"
+    },
+    {
+     "linha": 5,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "6566.75",
+     "quantidade": "7001",
+     "unidade": "kWh",
+     "tarifa": "0.67679",
+     "preco": "0.93797468",
+     "base_icms": "6566.75",
+     "aliquota_icms": "24",
+     "icms": "1576.02",
+     "pis_cofins": "252.53"
+    }
+   ],
+   "total_nota": "69425.79",
+   "total_impresso": "69425.79"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-02",
+   "leitura_anterior": "2025-01-31",
+   "leitura_atual": "2025-02-28",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "18453"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "2771"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "199"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "19960.42",
+    "aliquota_pis": "0.90",
+    "valor_pis": "179.64",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "830.36",
+    "base_icms": "25590.28",
+    "valor_icms": "5629.86"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "7297.46",
+     "quantidade": "200",
+     "unidade": "kW",
+     "tarifa": "27.02000",
+     "preco": "36.48728212",
+     "base_icms": "7297.46",
+     "aliquota_icms": "22",
+     "icms": "1605.44",
+     "pis_cofins": "288.02"
+    },
+    {
+     "linha": 2,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "12256.69",
+     "quantidade": "18453",
+     "unidade": "kWh",
+     "tarifa": "0.49187",
+     "preco": "0.66421167",
+     "base_icms": "12256.69",
+     "aliquota_icms": "22",
+     "icms": "2696.47",
+     "pis_cofins": "483.75"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "6036.13",
+     "quantidade": "2771",
+     "unidade": "kWh",
+     "tarifa": "1.61312",
+     "preco": "2.17832585",
+     "base_icms": "6036.13",
+     "aliquota_icms": "22",
+     "icms": "1327.95",
+     "pis_cofins": "238.23"
+    },
+    {
+     "linha": 4,
+     "tipo": "CREDITO",
+     "posto": "UNICO",
+     "descricao": "Devolução de valor cobrado a maior",
+     "valor": "-250.00"
+    }
+   ],
+   "total_nota": "25590.28",
+   "total_impresso": "25340.28"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-03",
+   "leitura_anterior": "2025-02-28",
+   "leitura_atual": "2025-03-31",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "40321"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "3333"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "250"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "36513.80",
+    "aliquota_pis": "0.90",
+    "valor_pis": "328.63",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1518.96",
+    "base_icms": "48044.48",
+    "valor_icms": "11530.68"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "9361.87",
+     "quantidade": "250",
+     "unidade": "kW",
+     "tarifa": "27.02000",
+     "preco": "37.44747375",
+     "base_icms": "9361.87",
+     "aliquota_icms": "24",
+     "icms": "2246.85",
+     "pis_cofins": "360.02"
+    },
+    {
+     "linha": 2,
+     "tipo": "ULTRAPASSAGEM",
+     "posto": "UNICO",
+     "descricao": "Ultrapassagem kW UNICO",
+     "valor": "3744.74",
+     "quantidade": "50",
+     "unidade": "kW",
+     "tarifa": "54.04000",
+     "preco": "74.89494750",
+     "base_icms": "3744.74",
+     "aliquota_icms": "24",
+     "icms": "898.74",
+     "pis_cofins": "144.00"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "27486.46",
+     "quantidade": "40321",
+     "unidade": "kWh",
+     "tarifa": "0.49187",
+     "preco": "0.68169093",
+     "base_icms": "27486.46",
+     "aliquota_icms": "24",
+     "icms": "6596.75",
+     "pis_cofins": "1057.02"
+    },
+    {
+     "linha": 4,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "7451.41",
+     "quantidade": "3333",
+     "unidade": "kWh",
+     "tarifa": "1.61312",
+     "preco": "2.23565022",
+     "base_icms": "7451.41",
+     "aliquota_icms": "24",
+     "icms": "1788.34",
+     "pis_cofins": "286.55"
+    },
+    {
+     "linha": 5,
+     "tipo": "ILUMINACAO_PUBLICA",
+     "posto": "UNICO",
+     "descricao": "Contribuição de iluminação pública",
+     "valor": "60.94"
+    }
+   ],
+   "total_nota": "48044.48",
+   "total_impresso": "48105.42"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-04",
+   "leitura_anterior": "2025-03-31",
+   "leitura_atual": "2025-04-30",
+   "subgrupo": "A4",
+   "modalidade": "AZUL",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "PONTA": "150",
+    "FORA_PONTA": "300"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "47777"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "5123"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "PONTA",
+     "valor": "171"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "290"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "45613.76",
+    "aliquota_pis": "0.90",
+    "valor_pis": "410.52",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1897.53",
+    "base_icms": "60018.11",
+    "valor_icms": "14404.35"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "PONTA",
+     "descricao": "Demanda Ativa kW PONTA",
+     "valor": "9159.73",
+     "quantidade": "171",
+     "unidade": "kW",
+     "tarifa": "38.65000",
+     "preco": "53.56568692",
+     "base_icms": "9159.73",
+     "aliquota_icms": "24",
+     "icms": "2198.34",
+     "pis_cofins": "352.24"
+    },
+    {
+     "linha": 2,
+     "tipo": "ULTRAPASSAGEM",
+     "posto": "PONTA",
+     "descricao": "Ultrapassagem kW PONTA",
+     "valor": "2249.76",
+     "quantidade": "21",
+     "unidade": "kW",
+     "tarifa": "77.30000",
+     "preco": "107.13137383",
+     "base_icms": "2249.76",
+     "aliquota_icms": "24",
+     "icms": "539.94",
+     "pis_cofins": "86.52"
+    },
+    {
+     "linha": 3,
+     "tipo": "DEMANDA",
+     "posto": "FORA_PONTA",
+     "descricao": "Demanda Ativa kW FORA_PONTA",
+     "valor": "11234.24",
+     "quantidade": "300",
+     "unidade": "kW",
+     "tarifa": "27.02000",
+     "preco": "37.44747375",
+     "base_icms": "11234.24",
+     "aliquota_icms": "24",
+     "icms": "2696.22",
+     "pis_cofins": "432.02"
+    },
+    {
+     "linha": 4,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "32569.14",
+     "quantidade": "47777",
+     "unidade": "kWh",
+     "tarifa": "0.49187",
+     "preco": "0.68169093",
+     "base_icms": "32569.14",
+     "aliquota_icms": "24",
+     "icms": "7816.59",
+     "pis_cofins": "1252.48"
+    },
+    {
+     "linha": 5,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "4805.24",
+     "quantidade": "5123",
+     "unidade": "kWh",
+     "tarifa": "0.67679",
+     "preco": "0.93797468",
+     "base_icms": "4805.24",
+     "aliquota_icms": "24",
+     "icms": "1153.26",
+     "pis_cofins": "184.79"
+    }
+   ],
+   "total_nota": "60018.11",
+   "total_impresso": "60018.11"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-05",
+   "leitura_anterior": "2025-04-30",
+   "leitura_atual": "2025-05-31",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": true,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "29873"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "3127"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "180"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "27672.41",
+    "aliquota_pis": "0.90",
+    "valor_pis": "249.05",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1151.17",
+    "base_icms": "36411.07",
+    "valor_icms": "8738.66"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "7489.50",
+     "quantidade": "200",
+     "unidade": "kW",
+     "tarifa": "27.02000",
+     "preco": "37.44747375",
+     "base_icms": "7489.50",
+     "aliquota_icms": "24",
+     "icms": "1797.48",
+     "pis_cofins": "288.02"
+    },
+    {
+     "linha": 2,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "21672.59",
+     "quantidade": "30619",
+     "unidade": "kWh",
+     "tarifa": "0.51072",
+     "preco": "0.70781546",
+     "base_icms": "21672.59",
+     "aliquota_icms": "24",
+     "icms": "5201.42",
+     "pis_cofins": "833.44"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "7248.98",
+     "quantidade": "3205",
+     "unidade": "kWh",
+     "tarifa": "1.63197",
+     "preco": "2.26177475",
+     "base_icms": "7248.98",
+     "aliquota_icms": "24",
+     "icms": "1739.76",
+     "pis_cofins": "278.76"
+    }
+   ],
+   "total_nota": "36411.07",
+   "total_impresso": "36411.07"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-06",
+   "leitura_anterior": "2025-05-31",
+   "leitura_atual": "2025-06-30",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": true,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "30618"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "3378"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "94"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "29183.27",
+    "aliquota_pis": "0.90",
+    "valor_pis": "262.65",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1214.02",
+    "base_icms": "38399.05",
+    "valor_icms": "9215.78"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "7565.62",
+     "quantidade": "200",
+     "unidade": "kW",
+     "tarifa": "27.29467",
+     "preco": "37.82814354",
+     "base_icms": "7565.62",
+     "aliquota_icms": "24",
+     "icms": "1815.75",
+     "pis_cofins": "290.94"
+    },
+    {
+     "linha": 2,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "22916.98",
+     "quantidade": "31383",
+     "unidade": "kWh",
+     "tarifa": "0.52690",
+     "preco": "0.73023960",
+     "base_icms": "22916.98",
+     "aliquota_icms": "24",
+     "icms": "5500.08",
+     "pis_cofins": "881.29"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "7916.45",
+     "quantidade": "3462",
+     "unidade": "kWh",
+     "tarifa": "1.64993",
+     "preco": "2.28666582",
+     "base_icms": "7916.45",
+     "aliquota_icms": "24",
+     "icms": "1899.95",
+     "pis_cofins": "304.44"
+    }
+   ],
+   "total_nota": "38399.05",
+   "total_impresso": "38399.05"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-06",
+   "leitura_anterior": "2025-05-31",
+   "leitura_atual": "2025-06-30",
+   "subgrupo": "A4",
+   "modalidade": "AZUL",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "PONTA": "150",
+    "FORA_PONTA": "300"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "55001"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "6100"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "PONTA",
+     "valor": "149"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "299"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "49840.43",
+    "aliquota_pis": "0.90",
+    "valor_pis": "448.56",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "2073.36",
+    "base_icms": "65579.52",
+    "valor_icms": "15739.09"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "PONTA",
+     "descricao": "Demanda Ativa kW PONTA",
+     "valor": "8090.84",
+     "quantidade": "150",
+     "unidade": "kW",
+     "tarifa": "38.91933",
+     "preco": "53.93895591",
+     "base_icms": "8090.84",
+     "aliquota_icms": "24",
+     "icms": "1941.80",
+     "pis_cofins": "311.14"
+    },
+    {
+     "linha": 2,
+     "tipo": "DEMANDA",
+     "posto": "FORA_PONTA",
+     "descricao": "Demanda Ativa kW FORA_PONTA",
+     "valor": "11348.44",
+     "quantidade": "300",
+     "unidade": "kW",
+     "tarifa": "27.29467",
+     "preco": "37.82814354",
+     "base_icms": "11348.44",
+     "aliquota_icms": "24",
+     "icms": "2723.63",
+     "pis_cofins": "436.41"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "40163.71",
+     "quantidade": "55001",
+     "unidade": "kWh",
+     "tarifa": "0.52690",
+     "preco": "0.73023960",
+     "base_icms": "40163.71",
+     "aliquota_icms": "24",
+     "icms": "9639.29",
+     "pis_cofins": "1544.54"
+    },
+    {
+     "linha": 4,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "5976.53",
+     "quantidade": "6100",
+     "unidade": "kWh",
+     "tarifa": "0.70694",
+     "preco": "0.97976007",
+     "base_icms": "5976.53",
+     "aliquota_icms": "24",
+     "icms": "1434.37",
+     "pis_cofins": "229.83"
+    }
+   ],
+   "total_nota": "65579.52",
+   "total_impresso": "65579.52"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-07",
+   "leitura_anterior": "2025-06-30",
+   "leitura_atual": "2025-07-31",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "35111"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "4001"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "201"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "31039.04",
+    "aliquota_pis": "0.75",
+    "valor_pis": "232.79",
+    "aliquota_cofins": "3.48",
+    "valor_cofins": "1080.16",
+    "base_icms": "40840.85",
+    "valor_icms": "9801.81"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "7746.15",
+     "quantidade": "201",
+     "unidade": "kW",
+     "tarifa": "28.05000",
+     "preco": "38.53805444",
+     "base_icms": "7746.15",
+     "aliquota_icms": "24",
+     "icms": "1859.08",
+     "pis_cofins": "249.02"
+    },
+    {
+     "linha": 2,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "24143.24",
+     "quantidade": "35111",
+     "unidade": "kWh",
+     "tarifa": "0.50049",
+     "preco": "0.68762606",
+     "base_icms": "24143.24",
+     "aliquota_icms": "24",
+     "icms": "5794.38",
+     "pis_cofins": "776.16"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "8951.46",
+     "quantidade": "4001",
+     "unidade": "kWh",
+     "tarifa": "1.62843",
+     "preco": "2.23730923",
+     "base_icms": "8951.46",
+     "aliquota_icms": "24",
+     "icms": "2148.35",
+     "pis_cofins": "287.77"
+    }
+   ],
+   "total_nota": "40840.85",
+   "total_impresso": "40840.85"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-08",
+   "leitura_anterior": "2025-07-31",
+   "leitura_atual": "2025-08-31",
+   "subgrupo": "A4",
+   "modalidade": "AZUL",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "PONTA": "150",
+    "FORA_PONTA": "300"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "49999"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "5777"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "PONTA",
+     "valor": "130"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "260"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "47552.26",
+    "aliquota_pis": "0.90",
+    "valor_pis": "427.96",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1978.17",
+    "base_icms": "60964.44",
+    "valor_icms": "13412.18"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "PONTA",
+     "descricao": "Demanda Ativa kW PONTA",
+     "valor": "8033.41",
+     "quantidade": "150",
+     "unidade": "kW",
+     "tarifa": "39.66000",
+     "preco": "53.55609211",
+     "base_icms": "8033.41",
+     "aliquota_icms": "22",
+     "icms": "1767.35",
+     "pis_cofins": "317.06"
+    },
+    {
+     "linha": 2,
+     "tipo": "DEMANDA",
+     "posto": "FORA_PONTA",
+     "descricao": "Demanda Ativa kW FORA_PONTA",
+     "valor": "11363.45",
+     "quantidade": "300",
+     "unidade": "kW",
+     "tarifa": "28.05000",
+     "preco": "37.87817407",
+     "base_icms": "11363.45",
+     "aliquota_icms": "22",
+     "icms": "2499.96",
+     "pis_cofins": "448.49"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "36096.96",
+     "quantidade": "49999",
+     "unidade": "kWh",
+     "tarifa": "0.53463",
+     "preco": "0.72195395",
+     "base_icms": "36096.96",
+     "aliquota_icms": "22",
+     "icms": "7941.33",
+     "pis_cofins": "1424.67"
+    },
+    {
+     "linha": 4,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "5470.62",
+     "quantidade": "5777",
+     "unidade": "kWh",
+     "tarifa": "0.70126",
+     "preco": "0.94696786",
+     "base_icms": "5470.62",
+     "aliquota_icms": "22",
+     "icms": "1203.54",
+     "pis_cofins": "215.91"
+    }
+   ],
+   "total_nota": "60964.44",
+   "total_impresso": "60964.44"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-09",
+   "leitura_anterior": "2025-08-31",
+   "leitura_atual": "2025-09-30",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "27654"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "2888"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "150"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "26539.02",
+    "aliquota_pis": "0.90",
+    "valor_pis": "238.85",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1104.02",
+    "base_icms": "34919.77",
+    "valor_icms": "8380.75"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "7774.99",
+     "quantidade": "200",
+     "unidade": "kW",
+     "tarifa": "28.05000",
+     "preco": "38.87496812",
+     "base_icms": "7774.99",
+     "aliquota_icms": "24",
+     "icms": "1866.00",
+     "pis_cofins": "298.99"
+    },
+    {
+     "linha": 2,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "20490.29",
+     "quantidade": "27654",
+     "unidade": "kWh",
+     "tarifa": "0.53463",
+     "preco": "0.74095273",
+     "base_icms": "20490.29",
+     "aliquota_icms": "24",
+     "icms": "4917.67",
+     "pis_cofins": "787.97"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "6654.49",
+     "quantidade": "2888",
+     "unidade": "kWh",
+     "tarifa": "1.66257",
+     "preco": "2.30418381",
+     "base_icms": "6654.49",
+     "aliquota_icms": "24",
+     "icms": "1597.08",
+     "pis_cofins": "255.91"
+    },
+    {
+     "linha": 4,
+     "tipo": "ILUMINACAO_PUBLICA",
+     "posto": "UNICO",
+     "descricao": "Contribuição de iluminação pública",
+     "valor": "60.94"
+    },
+    {
+     "linha": 5,
+     "tipo": "CREDITO",
+     "posto": "UNICO",
+     "descricao": "Devolução de valor cobrado a maior",
+     "valor": "-250.00"
+    }
+   ],
+   "total_nota": "34919.77",
+   "total_impresso": "34730.71"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-10",
+   "leitura_anterior": "2025-09-30",
+   "leitura_atual": "2025-10-31",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "31313"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "3131"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "175"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "27786.44",
+    "aliquota_pis": "0.90",
+    "valor_pis": "250.07",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1155.92",
+    "base_icms": "36561.11",
+    "valor_icms": "8774.67"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "7774.99",
+     "quantidade": "200",
+     "unidade": "kW",
+     "tarifa": "28.05000",
+     "preco": "38.87496812",
+     "base_icms": "7774.99",
+     "aliquota_icms": "24",
+     "icms": "1866.00",
+     "pis_cofins": "298.99"
+    },
+    {
+     "linha": 2,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "21719.87",
+     "quantidade": "31313",
+     "unidade": "kWh",
+     "tarifa": "0.50049",
+     "preco": "0.69363753",
+     "base_icms": "21719.87",
+     "aliquota_icms": "24",
+     "icms": "5212.77",
+     "pis_cofins": "835.26"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "7066.25",
+     "quantidade": "3131",
+     "unidade": "kWh",
+     "tarifa": "1.62843",
+     "preco": "2.25686860",
+     "base_icms": "7066.25",
+     "aliquota_icms": "24",
+     "icms": "1695.90",
+     "pis_cofins": "271.74"
+    }
+   ],
+   "total_nota": "36561.11",
+   "total_impresso": "36561.11"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-11",
+   "leitura_anterior": "2025-10-31",
+   "leitura_atual": "2025-11-30",
+   "subgrupo": "A4",
+   "modalidade": "AZUL",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "PONTA": "150",
+    "FORA_PONTA": "300"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "58888"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "6666"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "PONTA",
+     "valor": "145"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "333"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "53782.21",
+    "aliquota_pis": "0.90",
+    "valor_pis": "484.04",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "2237.35",
+    "base_icms": "70766.07",
+    "valor_icms": "16983.86"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "PONTA",
+     "descricao": "Demanda Ativa kW PONTA",
+     "valor": "8244.82",
+     "quantidade": "150",
+     "unidade": "kW",
+     "tarifa": "39.66000",
+     "preco": "54.96546295",
+     "base_icms": "8244.82",
+     "aliquota_icms": "24",
+     "icms": "1978.76",
+     "pis_cofins": "317.06"
+    },
+    {
+     "linha": 2,
+     "tipo": "DEMANDA",
+     "posto": "FORA_PONTA",
+     "descricao": "Demanda Ativa kW FORA_PONTA",
+     "valor": "12945.37",
+     "quantidade": "333",
+     "unidade": "kW",
+     "tarifa": "28.05000",
+     "preco": "38.87496812",
+     "base_icms": "12945.37",
+     "aliquota_icms": "24",
+     "icms": "3106.89",
+     "pis_cofins": "497.83"
+    },
+    {
+     "linha": 3,
+     "tipo": "ULTRAPASSAGEM",
+     "posto": "FORA_PONTA",
+     "descricao": "Ultrapassagem kW FORA_PONTA",
+     "valor": "2565.75",
+     "quantidade": "33",
+     "unidade": "kW",
+     "tarifa": "56.10000",
+     "preco": "77.74993625",
+     "base_icms": "2565.75",
+     "aliquota_icms": "24",
+     "icms": "615.78",
+     "pis_cofins": "98.67"
+    },
+    {
+     "linha": 4,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "40846.92",
+     "quantidade": "58888",
+     "unidade": "kWh",
+     "tarifa": "0.50049",
+     "preco": "0.69363753",
+     "base_icms": "40846.92",
+     "aliquota_icms": "24",
+     "icms": "9803.26",
+     "pis_cofins": "1570.81"
+    },
+    {
+     "linha": 5,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "6163.21",
+     "quantidade": "6666",
+     "unidade": "kWh",
+     "tarifa": "0.66712",
+     "preco": "0.92457286",
+     "base_icms": "6163.21",
+     "aliquota_icms": "24",
+     "icms": "1479.17",
+     "pis_cofins": "237.02"
+    }
+   ],
+   "total_nota": "70766.07",
+   "total_impresso": "70766.07"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2025-12",
+   "leitura_anterior": "2025-11-30",
+   "leitura_atual": "2025-12-31",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "25252"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "2525"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "160"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "22797.61",
+    "aliquota_pis": "0.90",
+    "valor_pis": "205.18",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "948.37",
+    "base_icms": "28497.01",
+    "valor_icms": "5699.40"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "7386.24",
+     "quantidade": "200",
+     "unidade": "kW",
+     "tarifa": "28.05000",
+     "preco": "36.93121972",
+     "base_icms": "7386.24",
+     "aliquota_icms": "20",
+     "icms": "1477.25",
+     "pis_cofins": "298.99"
+    },
+    {
+     "linha": 2,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "15782.82",
+     "quantidade": "25252",
+     "unidade": "kWh",
+     "tarifa": "0.47471",
+     "preco": "0.62501317",
+     "base_icms": "15782.82",
+     "aliquota_icms": "20",
+     "icms": "3156.56",
+     "pis_cofins": "638.89"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "5327.95",
+     "quantidade": "2525",
+     "unidade": "kWh",
+     "tarifa": "1.60265",
+     "preco": "2.11008268",
+     "base_icms": "5327.95",
+     "aliquota_icms": "20",
+     "icms": "1065.59",
+     "pis_cofins": "215.67"
+    }
+   ],
+   "total_nota": "28497.01",
+   "total_impresso": "28497.01"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2026-01",
+   "leitura_anterior": "2025-12-31",
+   "leitura_atual": "2026-01-31",
+   "subgrupo": "A4",
+   "modalidade": "AZUL",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "PONTA": "150",
+    "FORA_PONTA": "300"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "50505"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "5050"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "PONTA",
+     "valor": "150"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "300"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "42690.92",
+    "aliquota_pis": "0.90",
+    "valor_pis": "384.21",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1775.94",
+    "base_icms": "56172.27",
+    "valor_icms": "13481.35"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "PONTA",
+     "descricao": "Demanda Ativa kW PONTA",
+     "valor": "8244.82",
+     "quantidade": "150",
+     "unidade": "kW",
+     "tarifa": "39.66000",
+     "preco": "54.96546295",
+     "base_icms": "8244.82",
+     "aliquota_icms": "24",
+     "icms": "1978.76",
+     "pis_cofins": "317.06"
+    },
+    {
+     "linha": 2,
+     "tipo": "DEMANDA",
+     "posto": "FORA_PONTA",
+     "descricao": "Demanda Ativa kW FORA_PONTA",
+     "valor": "11662.49",
+     "quantidade": "300",
+     "unidade": "kW",
+     "tarifa": "28.05000",
+     "preco": "38.87496812",
+     "base_icms": "11662.49",
+     "aliquota_icms": "24",
+     "icms": "2799.00",
+     "pis_cofins": "448.49"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "31908.24",
+     "quantidade": "50505",
+     "unidade": "kWh",
+     "tarifa": "0.45586",
+     "preco": "0.63178406",
+     "base_icms": "31908.24",
+     "aliquota_icms": "24",
+     "icms": "7657.98",
+     "pis_cofins": "1227.06"
+    },
+    {
+     "linha": 4,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "4356.72",
+     "quantidade": "5050",
+     "unidade": "kWh",
+     "tarifa": "0.62249",
+     "preco": "0.86271939",
+     "base_icms": "4356.72",
+     "aliquota_icms": "24",
+     "icms": "1045.61",
+     "pis_cofins": "167.54"
+    },
+    {
+     "linha": 5,
+     "tipo": "ILUMINACAO_PUBLICA",
+     "posto": "UNICO",
+     "descricao": "Contribuição de iluminação pública",
+     "valor": "60.94"
+    }
+   ],
+   "total_nota": "56172.27",
+   "total_impresso": "56233.21"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2026-03",
+   "leitura_anterior": "2026-02-28",
+   "leitura_atual": "2026-03-31",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "28282"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "2828"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "188"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "24982.63",
+    "aliquota_pis": "0.90",
+    "valor_pis": "224.84",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1039.27",
+    "base_icms": "32871.88",
+    "valor_icms": "7889.25"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "7774.99",
+     "quantidade": "200",
+     "unidade": "kW",
+     "tarifa": "28.05000",
+     "preco": "38.87496812",
+     "base_icms": "7774.99",
+     "aliquota_icms": "24",
+     "icms": "1866.00",
+     "pis_cofins": "298.99"
+    },
+    {
+     "linha": 2,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "18825.05",
+     "quantidade": "28282",
+     "unidade": "kWh",
+     "tarifa": "0.48027",
+     "preco": "0.66561429",
+     "base_icms": "18825.05",
+     "aliquota_icms": "24",
+     "icms": "4518.01",
+     "pis_cofins": "723.93"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "6271.84",
+     "quantidade": "2828",
+     "unidade": "kWh",
+     "tarifa": "1.60022",
+     "preco": "2.21777189",
+     "base_icms": "6271.84",
+     "aliquota_icms": "24",
+     "icms": "1505.24",
+     "pis_cofins": "241.19"
+    }
+   ],
+   "total_nota": "32871.88",
+   "total_impresso": "32871.88"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2026-04",
+   "leitura_anterior": "2026-03-31",
+   "leitura_atual": "2026-04-30",
+   "subgrupo": "A4",
+   "modalidade": "AZUL",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "PONTA": "150",
+    "FORA_PONTA": "300"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "53535"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "5353"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "PONTA",
+     "valor": "120"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "240"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "47030.01",
+    "aliquota_pis": "0.90",
+    "valor_pis": "423.27",
+    "aliquota_cofins": "4.16",
+    "valor_cofins": "1956.45",
+    "base_icms": "61881.59",
+    "valor_icms": "14851.58"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "PONTA",
+     "descricao": "Demanda Ativa kW PONTA",
+     "valor": "8253.13",
+     "quantidade": "150",
+     "unidade": "kW",
+     "tarifa": "39.70000",
+     "preco": "55.02089963",
+     "base_icms": "8253.13",
+     "aliquota_icms": "24",
+     "icms": "1980.75",
+     "pis_cofins": "317.38"
+    },
+    {
+     "linha": 2,
+     "tipo": "DEMANDA",
+     "posto": "FORA_PONTA",
+     "descricao": "Demanda Ativa kW FORA_PONTA",
+     "valor": "11662.49",
+     "quantidade": "300",
+     "unidade": "kW",
+     "tarifa": "28.05000",
+     "preco": "38.87496812",
+     "base_icms": "11662.49",
+     "aliquota_icms": "24",
+     "icms": "2799.00",
+     "pis_cofins": "448.49"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "37125.72",
+     "quantidade": "53535",
+     "unidade": "kWh",
+     "tarifa": "0.50038",
+     "preco": "0.69348508",
+     "base_icms": "37125.72",
+     "aliquota_icms": "24",
+     "icms": "8910.17",
+     "pis_cofins": "1427.71"
+    },
+    {
+     "linha": 4,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "4840.25",
+     "quantidade": "5353",
+     "unidade": "kWh",
+     "tarifa": "0.65243",
+     "preco": "0.90421374",
+     "base_icms": "4840.25",
+     "aliquota_icms": "24",
+     "icms": "1161.66",
+     "pis_cofins": "186.14"
+    }
+   ],
+   "total_nota": "61881.59",
+   "total_impresso": "61881.59"
+  },
+  {
+   "unidade": "exemplo",
+   "distribuidora": "LIGHT",
+   "uf": "RJ",
+   "competencia": "2026-05",
+   "leitura_anterior": "2026-04-30",
+   "leitura_atual": "2026-05-31",
+   "subgrupo": "A4",
+   "modalidade": "VERDE",
+   "medicao_no_secundario": false,
+   "demanda_contratada": {
+    "UNICO": "200"
+   },
+   "medicoes": [
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "FORA_PONTA",
+     "valor": "26262"
+    },
+    {
+     "grandeza": "ENERGIA_ATIVA",
+     "posto": "PONTA",
+     "valor": "2626"
+    },
+    {
+     "grandeza": "DEMANDA_ATIVA",
+     "posto": "UNICO",
+     "valor": "140"
+    }
+   ],
+   "tributos": {
+    "base_pis_cofins": "25123.51",
+    "aliquota_pis": "1.13",
+    "valor_pis": "283.90",
+    "aliquota_cofins": "5.20",
+    "valor_cofins": "1306.42",
+    "base_icms": "33057.26",
+    "valor_icms": "7933.75"
+   },
+   "lancamentos": [
+    {
+     "linha": 1,
+     "tipo": "DEMANDA",
+     "posto": "UNICO",
+     "descricao": "Demanda Ativa kW UNICO",
+     "valor": "7880.41",
+     "quantidade": "200",
+     "unidade": "kW",
+     "tarifa": "28.05000",
+     "preco": "39.40204413",
+     "base_icms": "7880.41",
+     "aliquota_icms": "24",
+     "icms": "1891.30",
+     "pis_cofins": "379.11"
+    },
+    {
+     "linha": 2,
+     "tipo": "CONSUMO",
+     "posto": "FORA_PONTA",
+     "descricao": "Energia Ativa kWh FORA_PONTA",
+     "valor": "19154.61",
+     "quantidade": "26262",
+     "unidade": "kWh",
+     "tarifa": "0.51923",
+     "preco": "0.72936625",
+     "base_icms": "19154.61",
+     "aliquota_icms": "24",
+     "icms": "4597.11",
+     "pis_cofins": "921.49"
+    },
+    {
+     "linha": 3,
+     "tipo": "CONSUMO",
+     "posto": "PONTA",
+     "descricao": "Energia Ativa kWh PONTA",
+     "valor": "6022.24",
+     "quantidade": "2626",
+     "unidade": "kWh",
+     "tarifa": "1.63259",
+     "preco": "2.29331134",
+     "base_icms": "6022.24",
+     "aliquota_icms": "24",
+     "icms": "1445.34",
+     "pis_cofins": "289.72"
+    }
+   ],
+   "total_nota": "33057.26",
+   "total_impresso": "33057.26"
+  }
+ ],
+ "adulterados": [
+  {
+   "nome": "tarifa inexistente, total coerente",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2024-10",
+    "leitura_anterior": "2024-09-30",
+    "leitura_atual": "2024-10-31",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": true,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "33936"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "4142"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "112"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "34163.90",
+     "aliquota_pis": "0.90",
+     "valor_pis": "307.47",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1421.22",
+     "base_icms": "44952.50",
+     "valor_icms": "10788.60"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7489.50",
+      "quantidade": "200",
+      "unidade": "kW",
+      "tarifa": "27.02000",
+      "preco": "37.44747375",
+      "base_icms": "7489.50",
+      "aliquota_icms": "24",
+      "icms": "1797.48",
+      "pis_cofins": "288.02"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "27991.33",
+      "quantidade": "34784",
+      "unidade": "kWh",
+      "tarifa": "0.58064",
+      "preco": "0.80471877",
+      "base_icms": "27991.33",
+      "aliquota_icms": "24",
+      "icms": "6717.92",
+      "pis_cofins": "1076.43"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "9953.75",
+      "quantidade": "4245",
+      "unidade": "kWh",
+      "tarifa": "1.69189",
+      "preco": "2.34481889",
+      "base_icms": "9953.75",
+      "aliquota_icms": "24",
+      "icms": "2388.90",
+      "pis_cofins": "382.78"
+     },
+     {
+      "linha": 4,
+      "tipo": "ILUMINACAO_PUBLICA",
+      "posto": "UNICO",
+      "descricao": "Contribuição de iluminação pública",
+      "valor": "60.94"
+     }
+    ],
+    "total_nota": "44952.50",
+    "total_impresso": "45495.52"
+   },
+   "gabarito": [
+    [
+     "TARIFA_ERRADA",
+     [
+      2
+     ],
+     "482.08"
+    ]
+   ]
+  },
+  {
+   "nome": "tarifa da Verde na Azul",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2024-11",
+    "leitura_anterior": "2024-10-31",
+    "leitura_atual": "2024-11-30",
+    "subgrupo": "A4",
+    "modalidade": "AZUL",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "PONTA": "150",
+     "FORA_PONTA": "300"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "52100"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "6033"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "PONTA",
+      "valor": "141"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "288"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "47091.63",
+     "aliquota_pis": "0.90",
+     "valor_pis": "423.82",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1959.01",
+     "base_icms": "61962.67",
+     "valor_icms": "14871.04"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "PONTA",
+      "descricao": "Demanda Ativa kW PONTA",
+      "valor": "8034.85",
+      "quantidade": "150",
+      "unidade": "kW",
+      "tarifa": "38.65000",
+      "preco": "53.56568692",
+      "base_icms": "8034.85",
+      "aliquota_icms": "24",
+      "icms": "1928.36",
+      "pis_cofins": "308.99"
+     },
+     {
+      "linha": 2,
+      "tipo": "DEMANDA",
+      "posto": "FORA_PONTA",
+      "descricao": "Demanda Ativa kW FORA_PONTA",
+      "valor": "11234.24",
+      "quantidade": "300",
+      "unidade": "kW",
+      "tarifa": "27.02000",
+      "preco": "37.44747375",
+      "base_icms": "11234.24",
+      "aliquota_icms": "24",
+      "icms": "2696.22",
+      "pis_cofins": "432.02"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "36877.18",
+      "quantidade": "52100",
+      "unidade": "kWh",
+      "tarifa": "0.51072",
+      "preco": "0.70781546",
+      "base_icms": "36877.18",
+      "aliquota_icms": "24",
+      "icms": "8850.52",
+      "pis_cofins": "1418.15"
+     },
+     {
+      "linha": 4,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "13645.28",
+      "quantidade": "6033",
+      "unidade": "kWh",
+      "tarifa": "1.63197",
+      "preco": "2.26177475",
+      "base_icms": "13645.28",
+      "aliquota_icms": "24",
+      "icms": "3274.87",
+      "pis_cofins": "524.74"
+     }
+    ],
+    "total_nota": "61962.67",
+    "total_impresso": "69791.55"
+   },
+   "gabarito": [
+    [
+     "TARIFA_ERRADA",
+     [
+      4
+     ],
+     "7828.88"
+    ]
+   ]
+  },
+  {
+   "nome": "vigência anterior na demanda",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-07",
+    "leitura_anterior": "2025-06-30",
+    "leitura_atual": "2025-07-31",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "35111"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "4001"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "201"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "31039.04",
+     "aliquota_pis": "0.75",
+     "valor_pis": "232.79",
+     "aliquota_cofins": "3.48",
+     "valor_cofins": "1080.16",
+     "base_icms": "40840.85",
+     "valor_icms": "9801.81"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7461.71",
+      "quantidade": "201",
+      "unidade": "kW",
+      "tarifa": "27.02000",
+      "preco": "37.12293158",
+      "base_icms": "7461.71",
+      "aliquota_icms": "24",
+      "icms": "1790.81",
+      "pis_cofins": "239.88"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "24143.24",
+      "quantidade": "35111",
+      "unidade": "kWh",
+      "tarifa": "0.50049",
+      "preco": "0.68762606",
+      "base_icms": "24143.24",
+      "aliquota_icms": "24",
+      "icms": "5794.38",
+      "pis_cofins": "776.16"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "8951.46",
+      "quantidade": "4001",
+      "unidade": "kWh",
+      "tarifa": "1.62843",
+      "preco": "2.23730923",
+      "base_icms": "8951.46",
+      "aliquota_icms": "24",
+      "icms": "2148.35",
+      "pis_cofins": "287.77"
+     }
+    ],
+    "total_nota": "40840.85",
+    "total_impresso": "40556.41"
+   },
+   "gabarito": [
+    [
+     "VIGENCIA_ERRADA",
+     [
+      1
+     ],
+     "-284.44"
+    ]
+   ]
+  },
+  {
+   "nome": "vigência futura na demanda de ponta",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-01",
+    "leitura_anterior": "2024-12-31",
+    "leitura_atual": "2025-01-31",
+    "subgrupo": "A4",
+    "modalidade": "AZUL",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "PONTA": "150",
+     "FORA_PONTA": "300"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "61234"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "7001"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "PONTA",
+      "valor": "158"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "315"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "52763.60",
+     "aliquota_pis": "0.90",
+     "valor_pis": "474.87",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "2194.97",
+     "base_icms": "69425.79",
+     "valor_icms": "16662.19"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "PONTA",
+      "descricao": "Demanda Ativa kW PONTA",
+      "valor": "8684.54",
+      "quantidade": "158",
+      "unidade": "kW",
+      "tarifa": "39.66000",
+      "preco": "54.96546295",
+      "base_icms": "8684.54",
+      "aliquota_icms": "24",
+      "icms": "2084.29",
+      "pis_cofins": "333.97"
+     },
+     {
+      "linha": 2,
+      "tipo": "ULTRAPASSAGEM",
+      "posto": "PONTA",
+      "descricao": "Ultrapassagem kW PONTA",
+      "valor": "857.05",
+      "quantidade": "8",
+      "unidade": "kW",
+      "tarifa": "77.30000",
+      "preco": "107.13137383",
+      "base_icms": "857.05",
+      "aliquota_icms": "24",
+      "icms": "205.69",
+      "pis_cofins": "32.96"
+     },
+     {
+      "linha": 3,
+      "tipo": "DEMANDA",
+      "posto": "FORA_PONTA",
+      "descricao": "Demanda Ativa kW FORA_PONTA",
+      "valor": "11795.95",
+      "quantidade": "315",
+      "unidade": "kW",
+      "tarifa": "27.02000",
+      "preco": "37.44747375",
+      "base_icms": "11795.95",
+      "aliquota_icms": "24",
+      "icms": "2831.03",
+      "pis_cofins": "453.62"
+     },
+     {
+      "linha": 4,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "41742.66",
+      "quantidade": "61234",
+      "unidade": "kWh",
+      "tarifa": "0.49187",
+      "preco": "0.68169093",
+      "base_icms": "41742.66",
+      "aliquota_icms": "24",
+      "icms": "10018.24",
+      "pis_cofins": "1605.26"
+     },
+     {
+      "linha": 5,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "6566.75",
+      "quantidade": "7001",
+      "unidade": "kWh",
+      "tarifa": "0.67679",
+      "preco": "0.93797468",
+      "base_icms": "6566.75",
+      "aliquota_icms": "24",
+      "icms": "1576.02",
+      "pis_cofins": "252.53"
+     }
+    ],
+    "total_nota": "69425.79",
+    "total_impresso": "69646.95"
+   },
+   "gabarito": [
+    [
+     "VIGENCIA_ERRADA",
+     [
+      1
+     ],
+     "221.16"
+    ]
+   ]
+  },
+  {
+   "nome": "virada ignorada no consumo",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-06",
+    "leitura_anterior": "2025-05-31",
+    "leitura_atual": "2025-06-30",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": true,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "30618"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "3378"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "94"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "29183.27",
+     "aliquota_pis": "0.90",
+     "valor_pis": "262.65",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1214.02",
+     "base_icms": "38399.05",
+     "valor_icms": "9215.78"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7565.62",
+      "quantidade": "200",
+      "unidade": "kW",
+      "tarifa": "27.29467",
+      "preco": "37.82814354",
+      "base_icms": "7565.62",
+      "aliquota_icms": "24",
+      "icms": "1815.75",
+      "pis_cofins": "290.94"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "22916.98",
+      "quantidade": "31383",
+      "unidade": "kWh",
+      "tarifa": "0.52690",
+      "preco": "0.73023960",
+      "base_icms": "22916.98",
+      "aliquota_icms": "24",
+      "icms": "5500.08",
+      "pis_cofins": "881.29"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "7953.96",
+      "quantidade": "3462",
+      "unidade": "kWh",
+      "tarifa": "1.65775",
+      "preco": "2.29750369",
+      "base_icms": "7953.96",
+      "aliquota_icms": "24",
+      "icms": "1908.95",
+      "pis_cofins": "305.88"
+     }
+    ],
+    "total_nota": "38399.05",
+    "total_impresso": "38436.56"
+   },
+   "gabarito": [
+    [
+     "VIGENCIA_ERRADA",
+     [
+      3
+     ],
+     "37.51"
+    ]
+   ]
+  },
+  {
+   "nome": "consumo de ponta em dobro",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2024-12",
+    "leitura_anterior": "2024-11-30",
+    "leitura_atual": "2024-12-31",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "21007"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "1999"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "210"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "20256.51",
+     "aliquota_pis": "0.90",
+     "valor_pis": "182.31",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "842.67",
+     "base_icms": "26653.30",
+     "valor_icms": "6396.79"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7863.97",
+      "quantidade": "210",
+      "unidade": "kW",
+      "tarifa": "27.02000",
+      "preco": "37.44747375",
+      "base_icms": "7863.97",
+      "aliquota_icms": "24",
+      "icms": "1887.35",
+      "pis_cofins": "302.42"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "14320.28",
+      "quantidade": "21007",
+      "unidade": "kWh",
+      "tarifa": "0.49187",
+      "preco": "0.68169093",
+      "base_icms": "14320.28",
+      "aliquota_icms": "24",
+      "icms": "3436.87",
+      "pis_cofins": "550.70"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "4469.05",
+      "quantidade": "1999",
+      "unidade": "kWh",
+      "tarifa": "1.61312",
+      "preco": "2.23565022",
+      "base_icms": "4469.05",
+      "aliquota_icms": "24",
+      "icms": "1072.57",
+      "pis_cofins": "171.86"
+     },
+     {
+      "linha": 4,
+      "tipo": "ILUMINACAO_PUBLICA",
+      "posto": "UNICO",
+      "descricao": "Contribuição de iluminação pública",
+      "valor": "60.94"
+     },
+     {
+      "linha": 5,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "4469.05",
+      "quantidade": "1999",
+      "unidade": "kWh",
+      "tarifa": "1.61312",
+      "preco": "2.23565022",
+      "base_icms": "4469.05",
+      "aliquota_icms": "24",
+      "icms": "1072.57",
+      "pis_cofins": "171.86"
+     }
+    ],
+    "total_nota": "26653.30",
+    "total_impresso": "31183.29"
+   },
+   "gabarito": [
+    [
+     "DUPLICIDADE",
+     [
+      5
+     ],
+     "4469.05"
+    ]
+   ]
+  },
+  {
+   "nome": "demanda em dobro",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-10",
+    "leitura_anterior": "2025-09-30",
+    "leitura_atual": "2025-10-31",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "31313"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "3131"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "175"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "27786.44",
+     "aliquota_pis": "0.90",
+     "valor_pis": "250.07",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1155.92",
+     "base_icms": "36561.11",
+     "valor_icms": "8774.67"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7774.99",
+      "quantidade": "200",
+      "unidade": "kW",
+      "tarifa": "28.05000",
+      "preco": "38.87496812",
+      "base_icms": "7774.99",
+      "aliquota_icms": "24",
+      "icms": "1866.00",
+      "pis_cofins": "298.99"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "21719.87",
+      "quantidade": "31313",
+      "unidade": "kWh",
+      "tarifa": "0.50049",
+      "preco": "0.69363753",
+      "base_icms": "21719.87",
+      "aliquota_icms": "24",
+      "icms": "5212.77",
+      "pis_cofins": "835.26"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "7066.25",
+      "quantidade": "3131",
+      "unidade": "kWh",
+      "tarifa": "1.62843",
+      "preco": "2.25686860",
+      "base_icms": "7066.25",
+      "aliquota_icms": "24",
+      "icms": "1695.90",
+      "pis_cofins": "271.74"
+     },
+     {
+      "linha": 4,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7774.99",
+      "quantidade": "200",
+      "unidade": "kW",
+      "tarifa": "28.05000",
+      "preco": "38.87496812",
+      "base_icms": "7774.99",
+      "aliquota_icms": "24",
+      "icms": "1866.00",
+      "pis_cofins": "298.99"
+     }
+    ],
+    "total_nota": "36561.11",
+    "total_impresso": "44336.10"
+   },
+   "gabarito": [
+    [
+     "DUPLICIDADE",
+     [
+      4
+     ],
+     "7774.99"
+    ]
+   ]
+  },
+  {
+   "nome": "iluminação pública em dobro",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2026-01",
+    "leitura_anterior": "2025-12-31",
+    "leitura_atual": "2026-01-31",
+    "subgrupo": "A4",
+    "modalidade": "AZUL",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "PONTA": "150",
+     "FORA_PONTA": "300"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "50505"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "5050"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "PONTA",
+      "valor": "150"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "300"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "42690.92",
+     "aliquota_pis": "0.90",
+     "valor_pis": "384.21",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1775.94",
+     "base_icms": "56172.27",
+     "valor_icms": "13481.35"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "PONTA",
+      "descricao": "Demanda Ativa kW PONTA",
+      "valor": "8244.82",
+      "quantidade": "150",
+      "unidade": "kW",
+      "tarifa": "39.66000",
+      "preco": "54.96546295",
+      "base_icms": "8244.82",
+      "aliquota_icms": "24",
+      "icms": "1978.76",
+      "pis_cofins": "317.06"
+     },
+     {
+      "linha": 2,
+      "tipo": "DEMANDA",
+      "posto": "FORA_PONTA",
+      "descricao": "Demanda Ativa kW FORA_PONTA",
+      "valor": "11662.49",
+      "quantidade": "300",
+      "unidade": "kW",
+      "tarifa": "28.05000",
+      "preco": "38.87496812",
+      "base_icms": "11662.49",
+      "aliquota_icms": "24",
+      "icms": "2799.00",
+      "pis_cofins": "448.49"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "31908.24",
+      "quantidade": "50505",
+      "unidade": "kWh",
+      "tarifa": "0.45586",
+      "preco": "0.63178406",
+      "base_icms": "31908.24",
+      "aliquota_icms": "24",
+      "icms": "7657.98",
+      "pis_cofins": "1227.06"
+     },
+     {
+      "linha": 4,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "4356.72",
+      "quantidade": "5050",
+      "unidade": "kWh",
+      "tarifa": "0.62249",
+      "preco": "0.86271939",
+      "base_icms": "4356.72",
+      "aliquota_icms": "24",
+      "icms": "1045.61",
+      "pis_cofins": "167.54"
+     },
+     {
+      "linha": 5,
+      "tipo": "ILUMINACAO_PUBLICA",
+      "posto": "UNICO",
+      "descricao": "Contribuição de iluminação pública",
+      "valor": "60.94"
+     },
+     {
+      "linha": 6,
+      "tipo": "ILUMINACAO_PUBLICA",
+      "posto": "UNICO",
+      "descricao": "Contribuição de iluminação pública",
+      "valor": "60.94"
+     }
+    ],
+    "total_nota": "56172.27",
+    "total_impresso": "56294.15"
+   },
+   "gabarito": [
+    [
+     "DUPLICIDADE",
+     [
+      6
+     ],
+     "60.94"
+    ]
+   ]
+  },
+  {
+   "nome": "crédito somado",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-02",
+    "leitura_anterior": "2025-01-31",
+    "leitura_atual": "2025-02-28",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "18453"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "2771"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "199"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "19960.42",
+     "aliquota_pis": "0.90",
+     "valor_pis": "179.64",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "830.36",
+     "base_icms": "25590.28",
+     "valor_icms": "5629.86"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7297.46",
+      "quantidade": "200",
+      "unidade": "kW",
+      "tarifa": "27.02000",
+      "preco": "36.48728212",
+      "base_icms": "7297.46",
+      "aliquota_icms": "22",
+      "icms": "1605.44",
+      "pis_cofins": "288.02"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "12256.69",
+      "quantidade": "18453",
+      "unidade": "kWh",
+      "tarifa": "0.49187",
+      "preco": "0.66421167",
+      "base_icms": "12256.69",
+      "aliquota_icms": "22",
+      "icms": "2696.47",
+      "pis_cofins": "483.75"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "6036.13",
+      "quantidade": "2771",
+      "unidade": "kWh",
+      "tarifa": "1.61312",
+      "preco": "2.17832585",
+      "base_icms": "6036.13",
+      "aliquota_icms": "22",
+      "icms": "1327.95",
+      "pis_cofins": "238.23"
+     },
+     {
+      "linha": 4,
+      "tipo": "CREDITO",
+      "posto": "UNICO",
+      "descricao": "Devolução de valor cobrado a maior",
+      "valor": "250.00"
+     }
+    ],
+    "total_nota": "25590.28",
+    "total_impresso": "25840.28"
+   },
+   "gabarito": [
+    [
+     "CREDITO_INVERTIDO",
+     [
+      4
+     ],
+     "500.00"
+    ]
+   ]
+  },
+  {
+   "nome": "crédito somado com iluminação",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-09",
+    "leitura_anterior": "2025-08-31",
+    "leitura_atual": "2025-09-30",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "27654"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "2888"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "150"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "26539.02",
+     "aliquota_pis": "0.90",
+     "valor_pis": "238.85",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1104.02",
+     "base_icms": "34919.77",
+     "valor_icms": "8380.75"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7774.99",
+      "quantidade": "200",
+      "unidade": "kW",
+      "tarifa": "28.05000",
+      "preco": "38.87496812",
+      "base_icms": "7774.99",
+      "aliquota_icms": "24",
+      "icms": "1866.00",
+      "pis_cofins": "298.99"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "20490.29",
+      "quantidade": "27654",
+      "unidade": "kWh",
+      "tarifa": "0.53463",
+      "preco": "0.74095273",
+      "base_icms": "20490.29",
+      "aliquota_icms": "24",
+      "icms": "4917.67",
+      "pis_cofins": "787.97"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "6654.49",
+      "quantidade": "2888",
+      "unidade": "kWh",
+      "tarifa": "1.66257",
+      "preco": "2.30418381",
+      "base_icms": "6654.49",
+      "aliquota_icms": "24",
+      "icms": "1597.08",
+      "pis_cofins": "255.91"
+     },
+     {
+      "linha": 4,
+      "tipo": "ILUMINACAO_PUBLICA",
+      "posto": "UNICO",
+      "descricao": "Contribuição de iluminação pública",
+      "valor": "60.94"
+     },
+     {
+      "linha": 5,
+      "tipo": "CREDITO",
+      "posto": "UNICO",
+      "descricao": "Devolução de valor cobrado a maior",
+      "valor": "250.00"
+     }
+    ],
+    "total_nota": "34919.77",
+    "total_impresso": "35230.71"
+   },
+   "gabarito": [
+    [
+     "CREDITO_INVERTIDO",
+     [
+      5
+     ],
+     "500.00"
+    ]
+   ]
+  },
+  {
+   "nome": "ICMS cobrado à parte",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-05",
+    "leitura_anterior": "2025-04-30",
+    "leitura_atual": "2025-05-31",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": true,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "29873"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "3127"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "180"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "27672.41",
+     "aliquota_pis": "0.90",
+     "valor_pis": "249.05",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1151.17",
+     "base_icms": "36411.07",
+     "valor_icms": "8738.66"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7489.50",
+      "quantidade": "200",
+      "unidade": "kW",
+      "tarifa": "27.02000",
+      "preco": "37.44747375",
+      "base_icms": "7489.50",
+      "aliquota_icms": "24",
+      "icms": "1797.48",
+      "pis_cofins": "288.02"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "21672.59",
+      "quantidade": "30619",
+      "unidade": "kWh",
+      "tarifa": "0.51072",
+      "preco": "0.70781546",
+      "base_icms": "21672.59",
+      "aliquota_icms": "24",
+      "icms": "5201.42",
+      "pis_cofins": "833.44"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "7248.98",
+      "quantidade": "3205",
+      "unidade": "kWh",
+      "tarifa": "1.63197",
+      "preco": "2.26177475",
+      "base_icms": "7248.98",
+      "aliquota_icms": "24",
+      "icms": "1739.76",
+      "pis_cofins": "278.76"
+     },
+     {
+      "linha": 4,
+      "tipo": "TRIBUTO",
+      "posto": "UNICO",
+      "descricao": "valor_icms",
+      "valor": "8738.66"
+     }
+    ],
+    "total_nota": "36411.07",
+    "total_impresso": "45149.73"
+   },
+   "gabarito": [
+    [
+     "IMPOSTO_EM_DOBRO",
+     [
+      4
+     ],
+     "8738.66"
+    ]
+   ]
+  },
+  {
+   "nome": "Cofins cobrada à parte",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-08",
+    "leitura_anterior": "2025-07-31",
+    "leitura_atual": "2025-08-31",
+    "subgrupo": "A4",
+    "modalidade": "AZUL",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "PONTA": "150",
+     "FORA_PONTA": "300"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "49999"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "5777"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "PONTA",
+      "valor": "130"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "260"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "47552.26",
+     "aliquota_pis": "0.90",
+     "valor_pis": "427.96",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1978.17",
+     "base_icms": "60964.44",
+     "valor_icms": "13412.18"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "PONTA",
+      "descricao": "Demanda Ativa kW PONTA",
+      "valor": "8033.41",
+      "quantidade": "150",
+      "unidade": "kW",
+      "tarifa": "39.66000",
+      "preco": "53.55609211",
+      "base_icms": "8033.41",
+      "aliquota_icms": "22",
+      "icms": "1767.35",
+      "pis_cofins": "317.06"
+     },
+     {
+      "linha": 2,
+      "tipo": "DEMANDA",
+      "posto": "FORA_PONTA",
+      "descricao": "Demanda Ativa kW FORA_PONTA",
+      "valor": "11363.45",
+      "quantidade": "300",
+      "unidade": "kW",
+      "tarifa": "28.05000",
+      "preco": "37.87817407",
+      "base_icms": "11363.45",
+      "aliquota_icms": "22",
+      "icms": "2499.96",
+      "pis_cofins": "448.49"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "36096.96",
+      "quantidade": "49999",
+      "unidade": "kWh",
+      "tarifa": "0.53463",
+      "preco": "0.72195395",
+      "base_icms": "36096.96",
+      "aliquota_icms": "22",
+      "icms": "7941.33",
+      "pis_cofins": "1424.67"
+     },
+     {
+      "linha": 4,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "5470.62",
+      "quantidade": "5777",
+      "unidade": "kWh",
+      "tarifa": "0.70126",
+      "preco": "0.94696786",
+      "base_icms": "5470.62",
+      "aliquota_icms": "22",
+      "icms": "1203.54",
+      "pis_cofins": "215.91"
+     },
+     {
+      "linha": 5,
+      "tipo": "TRIBUTO",
+      "posto": "UNICO",
+      "descricao": "valor_cofins",
+      "valor": "1978.17"
+     }
+    ],
+    "total_nota": "60964.44",
+    "total_impresso": "62942.61"
+   },
+   "gabarito": [
+    [
+     "IMPOSTO_EM_DOBRO",
+     [
+      5
+     ],
+     "1978.17"
+    ]
+   ]
+  },
+  {
+   "nome": "ICMS duas vezes no preço",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-12",
+    "leitura_anterior": "2025-11-30",
+    "leitura_atual": "2025-12-31",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "25252"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "2525"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "160"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "22797.61",
+     "aliquota_pis": "0.90",
+     "valor_pis": "205.18",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "948.37",
+     "base_icms": "28497.01",
+     "valor_icms": "5699.40"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7386.24",
+      "quantidade": "200",
+      "unidade": "kW",
+      "tarifa": "28.05000",
+      "preco": "36.93121972",
+      "base_icms": "7386.24",
+      "aliquota_icms": "20",
+      "icms": "1477.25",
+      "pis_cofins": "298.99"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "19728.53",
+      "quantidade": "25252",
+      "unidade": "kWh",
+      "tarifa": "0.47471",
+      "preco": "0.62501317",
+      "base_icms": "15782.82",
+      "aliquota_icms": "20",
+      "icms": "3156.56",
+      "pis_cofins": "638.89"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "5327.95",
+      "quantidade": "2525",
+      "unidade": "kWh",
+      "tarifa": "1.60265",
+      "preco": "2.11008268",
+      "base_icms": "5327.95",
+      "aliquota_icms": "20",
+      "icms": "1065.59",
+      "pis_cofins": "215.67"
+     }
+    ],
+    "total_nota": "28497.01",
+    "total_impresso": "32442.72"
+   },
+   "gabarito": [
+    [
+     "IMPOSTO_EM_DOBRO",
+     [
+      2
+     ],
+     "3945.71"
+    ]
+   ]
+  },
+  {
+   "nome": "PIS e Cofins duas vezes no preço",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2026-04",
+    "leitura_anterior": "2026-03-31",
+    "leitura_atual": "2026-04-30",
+    "subgrupo": "A4",
+    "modalidade": "AZUL",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "PONTA": "150",
+     "FORA_PONTA": "300"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "53535"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "5353"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "PONTA",
+      "valor": "120"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "240"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "47030.01",
+     "aliquota_pis": "0.90",
+     "valor_pis": "423.27",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1956.45",
+     "base_icms": "61881.59",
+     "valor_icms": "14851.58"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "PONTA",
+      "descricao": "Demanda Ativa kW PONTA",
+      "valor": "8253.13",
+      "quantidade": "150",
+      "unidade": "kW",
+      "tarifa": "39.70000",
+      "preco": "55.02089963",
+      "base_icms": "8253.13",
+      "aliquota_icms": "24",
+      "icms": "1980.75",
+      "pis_cofins": "317.38"
+     },
+     {
+      "linha": 2,
+      "tipo": "DEMANDA",
+      "posto": "FORA_PONTA",
+      "descricao": "Demanda Ativa kW FORA_PONTA",
+      "valor": "11662.49",
+      "quantidade": "300",
+      "unidade": "kW",
+      "tarifa": "28.05000",
+      "preco": "38.87496812",
+      "base_icms": "11662.49",
+      "aliquota_icms": "24",
+      "icms": "2799.00",
+      "pis_cofins": "448.49"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "39104.40",
+      "quantidade": "53535",
+      "unidade": "kWh",
+      "tarifa": "0.50038",
+      "preco": "0.69348508",
+      "base_icms": "37125.72",
+      "aliquota_icms": "24",
+      "icms": "8910.17",
+      "pis_cofins": "1427.71"
+     },
+     {
+      "linha": 4,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "4840.25",
+      "quantidade": "5353",
+      "unidade": "kWh",
+      "tarifa": "0.65243",
+      "preco": "0.90421374",
+      "base_icms": "4840.25",
+      "aliquota_icms": "24",
+      "icms": "1161.66",
+      "pis_cofins": "186.14"
+     }
+    ],
+    "total_nota": "61881.59",
+    "total_impresso": "63860.27"
+   },
+   "gabarito": [
+    [
+     "IMPOSTO_EM_DOBRO",
+     [
+      3
+     ],
+     "1978.68"
+    ]
+   ]
+  },
+  {
+   "nome": "consumo com postos trocados",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-10",
+    "leitura_anterior": "2025-09-30",
+    "leitura_atual": "2025-10-31",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "31313"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "3131"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "175"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "27786.44",
+     "aliquota_pis": "0.90",
+     "valor_pis": "250.07",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1155.92",
+     "base_icms": "36561.11",
+     "valor_icms": "8774.67"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7774.99",
+      "quantidade": "200",
+      "unidade": "kW",
+      "tarifa": "28.05000",
+      "preco": "38.87496812",
+      "base_icms": "7774.99",
+      "aliquota_icms": "24",
+      "icms": "1866.00",
+      "pis_cofins": "298.99"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "2171.77",
+      "quantidade": "3131",
+      "unidade": "kWh",
+      "tarifa": "0.50049",
+      "preco": "0.69363753",
+      "base_icms": "2171.77",
+      "aliquota_icms": "24",
+      "icms": "521.23",
+      "pis_cofins": "83.51"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "70669.32",
+      "quantidade": "31313",
+      "unidade": "kWh",
+      "tarifa": "1.62843",
+      "preco": "2.25686860",
+      "base_icms": "70669.32",
+      "aliquota_icms": "24",
+      "icms": "16960.64",
+      "pis_cofins": "2717.66"
+     }
+    ],
+    "total_nota": "36561.11",
+    "total_impresso": "80616.08"
+   },
+   "gabarito": [
+    [
+     "POSTO_TROCADO",
+     [
+      2,
+      3
+     ],
+     "44054.97"
+    ]
+   ]
+  },
+  {
+   "nome": "demanda com postos trocados",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2026-04",
+    "leitura_anterior": "2026-03-31",
+    "leitura_atual": "2026-04-30",
+    "subgrupo": "A4",
+    "modalidade": "AZUL",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "PONTA": "150",
+     "FORA_PONTA": "300"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "53535"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "5353"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "PONTA",
+      "valor": "120"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "240"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "47030.01",
+     "aliquota_pis": "0.90",
+     "valor_pis": "423.27",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1956.45",
+     "base_icms": "61881.59",
+     "valor_icms": "14851.58"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "PONTA",
+      "descricao": "Demanda Ativa kW PONTA",
+      "valor": "16506.26",
+      "quantidade": "300",
+      "unidade": "kW",
+      "tarifa": "39.70000",
+      "preco": "55.02089963",
+      "base_icms": "16506.26",
+      "aliquota_icms": "24",
+      "icms": "3961.50",
+      "pis_cofins": "634.76"
+     },
+     {
+      "linha": 2,
+      "tipo": "DEMANDA",
+      "posto": "FORA_PONTA",
+      "descricao": "Demanda Ativa kW FORA_PONTA",
+      "valor": "5831.25",
+      "quantidade": "150",
+      "unidade": "kW",
+      "tarifa": "28.05000",
+      "preco": "38.87496812",
+      "base_icms": "5831.25",
+      "aliquota_icms": "24",
+      "icms": "1399.50",
+      "pis_cofins": "224.25"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "37125.72",
+      "quantidade": "53535",
+      "unidade": "kWh",
+      "tarifa": "0.50038",
+      "preco": "0.69348508",
+      "base_icms": "37125.72",
+      "aliquota_icms": "24",
+      "icms": "8910.17",
+      "pis_cofins": "1427.71"
+     },
+     {
+      "linha": 4,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "4840.25",
+      "quantidade": "5353",
+      "unidade": "kWh",
+      "tarifa": "0.65243",
+      "preco": "0.90421374",
+      "base_icms": "4840.25",
+      "aliquota_icms": "24",
+      "icms": "1161.66",
+      "pis_cofins": "186.14"
+     }
+    ],
+    "total_nota": "61881.59",
+    "total_impresso": "64303.48"
+   },
+   "gabarito": [
+    [
+     "POSTO_TROCADO",
+     [
+      1,
+      2
+     ],
+     "2421.89"
+    ]
+   ]
+  },
+  {
+   "nome": "diferenças que se anulam",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2026-03",
+    "leitura_anterior": "2026-02-28",
+    "leitura_atual": "2026-03-31",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "28282"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "2828"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "188"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "24982.63",
+     "aliquota_pis": "0.90",
+     "valor_pis": "224.84",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1039.27",
+     "base_icms": "32871.88",
+     "valor_icms": "7889.25"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7774.99",
+      "quantidade": "200",
+      "unidade": "kW",
+      "tarifa": "28.05000",
+      "preco": "38.87496812",
+      "base_icms": "7774.99",
+      "aliquota_icms": "24",
+      "icms": "1866.00",
+      "pis_cofins": "298.99"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "19556.05",
+      "quantidade": "28282",
+      "unidade": "kWh",
+      "tarifa": "0.48027",
+      "preco": "0.66561429",
+      "base_icms": "18825.05",
+      "aliquota_icms": "24",
+      "icms": "4518.01",
+      "pis_cofins": "723.93"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "5540.84",
+      "quantidade": "2828",
+      "unidade": "kWh",
+      "tarifa": "1.60022",
+      "preco": "2.21777189",
+      "base_icms": "6271.84",
+      "aliquota_icms": "24",
+      "icms": "1505.24",
+      "pis_cofins": "241.19"
+     }
+    ],
+    "total_nota": "32871.88",
+    "total_impresso": "32871.88"
+   },
+   "gabarito": [
+    [
+     "VALOR_ERRADO",
+     [
+      2
+     ],
+     "731.00"
+    ],
+    [
+     "VALOR_ERRADO",
+     [
+      3
+     ],
+     "-731.00"
+    ]
+   ]
+  },
+  {
+   "nome": "tarifa e valor em linhas distintas",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2026-05",
+    "leitura_anterior": "2026-04-30",
+    "leitura_atual": "2026-05-31",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "26262"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "2626"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "140"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "25123.51",
+     "aliquota_pis": "1.13",
+     "valor_pis": "283.90",
+     "aliquota_cofins": "5.20",
+     "valor_cofins": "1306.42",
+     "base_icms": "33057.26",
+     "valor_icms": "7933.75"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "8428.24",
+      "quantidade": "200",
+      "unidade": "kW",
+      "tarifa": "30.00000",
+      "preco": "42.14122367",
+      "base_icms": "8428.24",
+      "aliquota_icms": "24",
+      "icms": "2022.78",
+      "pis_cofins": "405.46"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "19154.61",
+      "quantidade": "26262",
+      "unidade": "kWh",
+      "tarifa": "0.51923",
+      "preco": "0.72936625",
+      "base_icms": "19154.61",
+      "aliquota_icms": "24",
+      "icms": "4597.11",
+      "pis_cofins": "921.49"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "5522.24",
+      "quantidade": "2626",
+      "unidade": "kWh",
+      "tarifa": "1.63259",
+      "preco": "2.29331134",
+      "base_icms": "6022.24",
+      "aliquota_icms": "24",
+      "icms": "1445.34",
+      "pis_cofins": "289.72"
+     }
+    ],
+    "total_nota": "33057.26",
+    "total_impresso": "33105.09"
+   },
+   "gabarito": [
+    [
+     "TARIFA_ERRADA",
+     [
+      1
+     ],
+     "547.83"
+    ],
+    [
+     "VALOR_ERRADO",
+     [
+      3
+     ],
+     "-500.00"
+    ]
+   ]
+  },
+  {
+   "nome": "ultrapassagem em 105,00%",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2024-12",
+    "leitura_anterior": "2024-11-30",
+    "leitura_atual": "2024-12-31",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "21007"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "1999"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "210"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "20256.51",
+     "aliquota_pis": "0.90",
+     "valor_pis": "182.31",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "842.67",
+     "base_icms": "26653.30",
+     "valor_icms": "6396.79"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "7863.97",
+      "quantidade": "210",
+      "unidade": "kW",
+      "tarifa": "27.02000",
+      "preco": "37.44747375",
+      "base_icms": "7863.97",
+      "aliquota_icms": "24",
+      "icms": "1887.35",
+      "pis_cofins": "302.42"
+     },
+     {
+      "linha": 2,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "14320.28",
+      "quantidade": "21007",
+      "unidade": "kWh",
+      "tarifa": "0.49187",
+      "preco": "0.68169093",
+      "base_icms": "14320.28",
+      "aliquota_icms": "24",
+      "icms": "3436.87",
+      "pis_cofins": "550.70"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "4469.05",
+      "quantidade": "1999",
+      "unidade": "kWh",
+      "tarifa": "1.61312",
+      "preco": "2.23565022",
+      "base_icms": "4469.05",
+      "aliquota_icms": "24",
+      "icms": "1072.57",
+      "pis_cofins": "171.86"
+     },
+     {
+      "linha": 4,
+      "tipo": "ILUMINACAO_PUBLICA",
+      "posto": "UNICO",
+      "descricao": "Contribuição de iluminação pública",
+      "valor": "60.94"
+     },
+     {
+      "linha": 5,
+      "tipo": "ULTRAPASSAGEM",
+      "posto": "UNICO",
+      "descricao": "Ultrapassagem kW",
+      "valor": "748.95",
+      "quantidade": "10",
+      "unidade": "kW",
+      "tarifa": "54.04000",
+      "preco": "74.89494750",
+      "base_icms": "748.95",
+      "aliquota_icms": "24",
+      "icms": "179.75",
+      "pis_cofins": "28.80"
+     }
+    ],
+    "total_nota": "26653.30",
+    "total_impresso": "27463.19"
+   },
+   "gabarito": [
+    [
+     "ULTRAPASSAGEM_INDEVIDA",
+     [
+      5
+     ],
+     "748.95"
+    ]
+   ]
+  },
+  {
+   "nome": "ultrapassagem fora de ponta na tolerância",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-01",
+    "leitura_anterior": "2024-12-31",
+    "leitura_atual": "2025-01-31",
+    "subgrupo": "A4",
+    "modalidade": "AZUL",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "PONTA": "150",
+     "FORA_PONTA": "300"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "61234"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "7001"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "PONTA",
+      "valor": "158"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "315"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "52763.60",
+     "aliquota_pis": "0.90",
+     "valor_pis": "474.87",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "2194.97",
+     "base_icms": "69425.79",
+     "valor_icms": "16662.19"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "PONTA",
+      "descricao": "Demanda Ativa kW PONTA",
+      "valor": "8463.38",
+      "quantidade": "158",
+      "unidade": "kW",
+      "tarifa": "38.65000",
+      "preco": "53.56568692",
+      "base_icms": "8463.38",
+      "aliquota_icms": "24",
+      "icms": "2031.21",
+      "pis_cofins": "325.47"
+     },
+     {
+      "linha": 2,
+      "tipo": "ULTRAPASSAGEM",
+      "posto": "PONTA",
+      "descricao": "Ultrapassagem kW PONTA",
+      "valor": "857.05",
+      "quantidade": "8",
+      "unidade": "kW",
+      "tarifa": "77.30000",
+      "preco": "107.13137383",
+      "base_icms": "857.05",
+      "aliquota_icms": "24",
+      "icms": "205.69",
+      "pis_cofins": "32.96"
+     },
+     {
+      "linha": 3,
+      "tipo": "DEMANDA",
+      "posto": "FORA_PONTA",
+      "descricao": "Demanda Ativa kW FORA_PONTA",
+      "valor": "11795.95",
+      "quantidade": "315",
+      "unidade": "kW",
+      "tarifa": "27.02000",
+      "preco": "37.44747375",
+      "base_icms": "11795.95",
+      "aliquota_icms": "24",
+      "icms": "2831.03",
+      "pis_cofins": "453.62"
+     },
+     {
+      "linha": 4,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "41742.66",
+      "quantidade": "61234",
+      "unidade": "kWh",
+      "tarifa": "0.49187",
+      "preco": "0.68169093",
+      "base_icms": "41742.66",
+      "aliquota_icms": "24",
+      "icms": "10018.24",
+      "pis_cofins": "1605.26"
+     },
+     {
+      "linha": 5,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "6566.75",
+      "quantidade": "7001",
+      "unidade": "kWh",
+      "tarifa": "0.67679",
+      "preco": "0.93797468",
+      "base_icms": "6566.75",
+      "aliquota_icms": "24",
+      "icms": "1576.02",
+      "pis_cofins": "252.53"
+     },
+     {
+      "linha": 6,
+      "tipo": "ULTRAPASSAGEM",
+      "posto": "FORA_PONTA",
+      "descricao": "Ultrapassagem kW",
+      "valor": "1123.42",
+      "quantidade": "15",
+      "unidade": "kW",
+      "tarifa": "54.04000",
+      "preco": "74.89494750",
+      "base_icms": "1123.42",
+      "aliquota_icms": "24",
+      "icms": "269.62",
+      "pis_cofins": "43.20"
+     }
+    ],
+    "total_nota": "69425.79",
+    "total_impresso": "70549.21"
+   },
+   "gabarito": [
+    [
+     "ULTRAPASSAGEM_INDEVIDA",
+     [
+      6
+     ],
+     "1123.42"
+    ]
+   ]
+  },
+  {
+   "nome": "ultrapassagem sobre base maior",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-03",
+    "leitura_anterior": "2025-02-28",
+    "leitura_atual": "2025-03-31",
+    "subgrupo": "A4",
+    "modalidade": "VERDE",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "UNICO": "200"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "40321"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "3333"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "UNICO",
+      "valor": "250"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "36513.80",
+     "aliquota_pis": "0.90",
+     "valor_pis": "328.63",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "1518.96",
+     "base_icms": "48044.48",
+     "valor_icms": "11530.68"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "UNICO",
+      "descricao": "Demanda Ativa kW UNICO",
+      "valor": "9361.87",
+      "quantidade": "250",
+      "unidade": "kW",
+      "tarifa": "27.02000",
+      "preco": "37.44747375",
+      "base_icms": "9361.87",
+      "aliquota_icms": "24",
+      "icms": "2246.85",
+      "pis_cofins": "360.02"
+     },
+     {
+      "linha": 2,
+      "tipo": "ULTRAPASSAGEM",
+      "posto": "UNICO",
+      "descricao": "Ultrapassagem kW UNICO",
+      "valor": "4493.70",
+      "quantidade": "60",
+      "unidade": "kW",
+      "tarifa": "54.04000",
+      "preco": "74.89494750",
+      "base_icms": "4493.70",
+      "aliquota_icms": "24",
+      "icms": "1078.49",
+      "pis_cofins": "172.81"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "27486.46",
+      "quantidade": "40321",
+      "unidade": "kWh",
+      "tarifa": "0.49187",
+      "preco": "0.68169093",
+      "base_icms": "27486.46",
+      "aliquota_icms": "24",
+      "icms": "6596.75",
+      "pis_cofins": "1057.02"
+     },
+     {
+      "linha": 4,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "7451.41",
+      "quantidade": "3333",
+      "unidade": "kWh",
+      "tarifa": "1.61312",
+      "preco": "2.23565022",
+      "base_icms": "7451.41",
+      "aliquota_icms": "24",
+      "icms": "1788.34",
+      "pis_cofins": "286.55"
+     },
+     {
+      "linha": 5,
+      "tipo": "ILUMINACAO_PUBLICA",
+      "posto": "UNICO",
+      "descricao": "Contribuição de iluminação pública",
+      "valor": "60.94"
+     }
+    ],
+    "total_nota": "48044.48",
+    "total_impresso": "48854.38"
+   },
+   "gabarito": [
+    [
+     "ULTRAPASSAGEM_ERRADA",
+     [
+      2
+     ],
+     "748.96"
+    ]
+   ]
+  },
+  {
+   "nome": "consumo maior que o medido",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-06",
+    "leitura_anterior": "2025-05-31",
+    "leitura_atual": "2025-06-30",
+    "subgrupo": "A4",
+    "modalidade": "AZUL",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "PONTA": "150",
+     "FORA_PONTA": "300"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "55001"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "6100"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "PONTA",
+      "valor": "149"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "299"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "49840.43",
+     "aliquota_pis": "0.90",
+     "valor_pis": "448.56",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "2073.36",
+     "base_icms": "65579.52",
+     "valor_icms": "15739.09"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "PONTA",
+      "descricao": "Demanda Ativa kW PONTA",
+      "valor": "8090.84",
+      "quantidade": "150",
+      "unidade": "kW",
+      "tarifa": "38.91933",
+      "preco": "53.93895591",
+      "base_icms": "8090.84",
+      "aliquota_icms": "24",
+      "icms": "1941.80",
+      "pis_cofins": "311.14"
+     },
+     {
+      "linha": 2,
+      "tipo": "DEMANDA",
+      "posto": "FORA_PONTA",
+      "descricao": "Demanda Ativa kW FORA_PONTA",
+      "valor": "11348.44",
+      "quantidade": "300",
+      "unidade": "kW",
+      "tarifa": "27.29467",
+      "preco": "37.82814354",
+      "base_icms": "11348.44",
+      "aliquota_icms": "24",
+      "icms": "2723.63",
+      "pis_cofins": "436.41"
+     },
+     {
+      "linha": 3,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "40894.14",
+      "quantidade": "56001",
+      "unidade": "kWh",
+      "tarifa": "0.52690",
+      "preco": "0.73023960",
+      "base_icms": "40894.14",
+      "aliquota_icms": "24",
+      "icms": "9814.59",
+      "pis_cofins": "1572.63"
+     },
+     {
+      "linha": 4,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "5976.53",
+      "quantidade": "6100",
+      "unidade": "kWh",
+      "tarifa": "0.70694",
+      "preco": "0.97976007",
+      "base_icms": "5976.53",
+      "aliquota_icms": "24",
+      "icms": "1434.37",
+      "pis_cofins": "229.83"
+     }
+    ],
+    "total_nota": "65579.52",
+    "total_impresso": "66309.95"
+   },
+   "gabarito": [
+    [
+     "QUANTIDADE_ERRADA",
+     [
+      3
+     ],
+     "730.43"
+    ]
+   ]
+  },
+  {
+   "nome": "total um centavo acima da soma",
+   "conta": {
+    "unidade": "exemplo",
+    "distribuidora": "LIGHT",
+    "uf": "RJ",
+    "competencia": "2025-11",
+    "leitura_anterior": "2025-10-31",
+    "leitura_atual": "2025-11-30",
+    "subgrupo": "A4",
+    "modalidade": "AZUL",
+    "medicao_no_secundario": false,
+    "demanda_contratada": {
+     "PONTA": "150",
+     "FORA_PONTA": "300"
+    },
+    "medicoes": [
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "58888"
+     },
+     {
+      "grandeza": "ENERGIA_ATIVA",
+      "posto": "PONTA",
+      "valor": "6666"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "PONTA",
+      "valor": "145"
+     },
+     {
+      "grandeza": "DEMANDA_ATIVA",
+      "posto": "FORA_PONTA",
+      "valor": "333"
+     }
+    ],
+    "tributos": {
+     "base_pis_cofins": "53782.21",
+     "aliquota_pis": "0.90",
+     "valor_pis": "484.04",
+     "aliquota_cofins": "4.16",
+     "valor_cofins": "2237.35",
+     "base_icms": "70766.07",
+     "valor_icms": "16983.86"
+    },
+    "lancamentos": [
+     {
+      "linha": 1,
+      "tipo": "DEMANDA",
+      "posto": "PONTA",
+      "descricao": "Demanda Ativa kW PONTA",
+      "valor": "8244.82",
+      "quantidade": "150",
+      "unidade": "kW",
+      "tarifa": "39.66000",
+      "preco": "54.96546295",
+      "base_icms": "8244.82",
+      "aliquota_icms": "24",
+      "icms": "1978.76",
+      "pis_cofins": "317.06"
+     },
+     {
+      "linha": 2,
+      "tipo": "DEMANDA",
+      "posto": "FORA_PONTA",
+      "descricao": "Demanda Ativa kW FORA_PONTA",
+      "valor": "12945.37",
+      "quantidade": "333",
+      "unidade": "kW",
+      "tarifa": "28.05000",
+      "preco": "38.87496812",
+      "base_icms": "12945.37",
+      "aliquota_icms": "24",
+      "icms": "3106.89",
+      "pis_cofins": "497.83"
+     },
+     {
+      "linha": 3,
+      "tipo": "ULTRAPASSAGEM",
+      "posto": "FORA_PONTA",
+      "descricao": "Ultrapassagem kW FORA_PONTA",
+      "valor": "2565.75",
+      "quantidade": "33",
+      "unidade": "kW",
+      "tarifa": "56.10000",
+      "preco": "77.74993625",
+      "base_icms": "2565.75",
+      "aliquota_icms": "24",
+      "icms": "615.78",
+      "pis_cofins": "98.67"
+     },
+     {
+      "linha": 4,
+      "tipo": "CONSUMO",
+      "posto": "FORA_PONTA",
+      "descricao": "Energia Ativa kWh FORA_PONTA",
+      "valor": "40846.92",
+      "quantidade": "58888",
+      "unidade": "kWh",
+      "tarifa": "0.50049",
+      "preco": "0.69363753",
+      "base_icms": "40846.92",
+      "aliquota_icms": "24",
+      "icms": "9803.26",
+      "pis_cofins": "1570.81"
+     },
+     {
+      "linha": 5,
+      "tipo": "CONSUMO",
+      "posto": "PONTA",
+      "descricao": "Energia Ativa kWh PONTA",
+      "valor": "6163.21",
+      "quantidade": "6666",
+      "unidade": "kWh",
+      "tarifa": "0.66712",
+      "preco": "0.92457286",
+      "base_icms": "6163.21",
+      "aliquota_icms": "24",
+      "icms": "1479.17",
+      "pis_cofins": "237.02"
+     }
+    ],
+    "total_nota": "70766.07",
+    "total_impresso": "70766.08"
+   },
+   "gabarito": [
+    [
+     "SOMA_DIFERENTE",
+     [],
+     "0.01"
+    ]
+   ]
+  }
+ ]
+}
