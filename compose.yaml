@@ -1,0 +1,127 @@
+# Uso: docker compose up -d --build    Endereço: http://localhost:8080
+name: auditoria-energia
+
+x-backend: &backend
+  image: auditoria-energia-backend:1.0.0
+  environment: &ambiente
+    BANCO_URL: postgresql+psycopg://auditoria:${SENHA_BANCO:?Crie o arquivo .env}@banco:5432/auditoria
+    CHAVE_SEGREDO: ${CHAVE_SEGREDO:?Crie o arquivo .env}
+    ORIGEM_PUBLICA: ${ORIGEM_PUBLICA:-http://localhost:8080}
+    MODELO_URL: ${MODELO_URL:-}
+    MODELO_NOME: ${MODELO_NOME:-qwen3:8b}
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [interna]
+  restart: unless-stopped
+
+services:
+  banco:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_USER: auditoria
+      POSTGRES_DB: auditoria
+      POSTGRES_PASSWORD: ${SENHA_BANCO:?Crie o arquivo .env}
+    volumes: [banco:/var/lib/postgresql/data]
+    networks: [interna]
+    healthcheck:
+      # Por TCP: durante a primeira criação, o banco só atende pelo soquete e ainda vai reiniciar.
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, auditoria, -d, auditoria]
+      interval: 5s
+      timeout: 10s
+      retries: 12
+      # Em máquina lenta ou ocupada, criar o banco pela primeira vez passa de um minuto.
+      start_period: 180s
+    restart: unless-stopped
+
+  # Roda uma vez: aplica as migrações e carrega a tabela oficial que vem no projeto.
+  preparar:
+    <<: *backend
+    # Só este serviço constrói a imagem; a API e o leitor usam a mesma.
+    build:
+      context: backend
+      target: execucao
+    command: [sh, -c, "alembic upgrade head && python -m auditoria.tarifas oficial/tarifas_light.csv oficial/bandeiras.csv"]
+    depends_on:
+      banco: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    <<: *backend
+    environment:
+      <<: *ambiente
+      # A API só é alcançada pelo proxy, na rede interna.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes: [arquivos:/dados/arquivos]
+    depends_on:
+      preparar: { condition: service_completed_successfully }
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/saude/pronto', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  leitor:
+    <<: *backend
+    command: [python, -m, auditoria.worker]
+    volumes: [arquivos:/dados/arquivos]
+    depends_on:
+      preparar: { condition: service_completed_successfully }
+    # O pulso para durante uma leitura, que pode levar até 4 minutos, e o modelo, até 2.
+    healthcheck:
+      test: [CMD, python, -c, "import os,time; assert time.time() - os.path.getmtime('/tmp/worker-vivo') < 600"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  web:
+    build: frontend
+    image: auditoria-energia-web:1.0.0
+    environment:
+      ENDERECO: ${ENDERECO:-:8080}
+    ports: ["127.0.0.1:${PORTA:-8080}:8080"]
+    volumes: [caddy:/data]
+    networks: [interna, externa]
+    depends_on:
+      api: { condition: service_healthy }
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/config]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:2020/"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  # Opcional: sugere o tipo das linhas que o leitor não conhece. Ative com --profile modelo.
+  modelo:
+    image: ollama/ollama:0.14.3
+    profiles: [modelo]
+    volumes: [modelos:/root/.ollama]
+    networks: [interna, externa]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+networks:
+  # Sem saída para a internet: banco, API e leitor de PDF não falam com fora.
+  interna:
+    internal: true
+  externa:
+
+volumes:
+  banco:
+  arquivos:
+  caddy:
+  modelos:
+    name: auditoria-modelos
