@@ -1,0 +1,14 @@
+# Instale uma vez: uvx pre-commit install
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: sem-documentos-reais
+        name: Só contas fictícias entram no repositório
+        language: fail
+        entry: PDF e imagem só entram em demonstracao/, docs/ e frontend/public/.
+        files: \.(pdf|png|jpe?g|tiff?)$
+        exclude: ^(demonstracao|docs|frontend/public)/

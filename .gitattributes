@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.ttf binary
+# Cópia fiel do arquivo da ANEEL: o hash precisa ser o mesmo em qualquer máquina.
+backend/oficial/*.csv -text

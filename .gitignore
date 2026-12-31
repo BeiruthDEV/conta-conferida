@@ -1,0 +1,22 @@
+# Documentos reais e derivados: nunca versionar
+/privado/
+/dados/aneel/
+/backups/
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+dist/
+test-results/
+playwright-report/
+.playwright-cli/
+/dados/fontes/
+
+*.tsbuildinfo
