@@ -1,0 +1,3763 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Auditoria de energia",
+  "description": "Confere contas da Light, Grupo A. Valores sempre em texto decimal.",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/api/eu/exclusao": {
+   "post": {
+    "tags": [
+     "Acesso"
+    ],
+    "summary": "Excluir Conta",
+    "description": "Apaga a conta da pessoa e tudo o que é dela: PDFs, dados lidos e relatórios.",
+    "operationId": "excluir_conta_api_eu_exclusao_post",
+    "parameters": [
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Exclusao"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/saude/vivo": {
+   "get": {
+    "tags": [
+     "Saúde"
+    ],
+    "summary": "Vivo",
+    "operationId": "vivo_saude_vivo_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "type": "object",
+         "title": "Response Vivo Saude Vivo Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/saude/pronto": {
+   "get": {
+    "tags": [
+     "Saúde"
+    ],
+    "summary": "Pronto",
+    "description": "Só responde ok se o banco atende.",
+    "operationId": "pronto_saude_pronto_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "type": "object",
+         "title": "Response Pronto Saude Pronto Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/usuarios": {
+   "post": {
+    "tags": [
+     "Acesso"
+    ],
+    "summary": "Cadastrar",
+    "description": "Cria a conta e já abre a sessão.",
+    "operationId": "cadastrar_api_usuarios_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Credenciais"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Eu"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessoes": {
+   "post": {
+    "tags": [
+     "Acesso"
+    ],
+    "summary": "Entrar",
+    "operationId": "entrar_api_sessoes_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Credenciais"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Eu"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessoes/atual": {
+   "delete": {
+    "tags": [
+     "Acesso"
+    ],
+    "summary": "Sair",
+    "operationId": "sair_api_sessoes_atual_delete",
+    "parameters": [
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/eu": {
+   "get": {
+    "tags": [
+     "Acesso"
+    ],
+    "summary": "Eu",
+    "operationId": "eu_api_eu_get",
+    "parameters": [
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Eu"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/analises": {
+   "get": {
+    "tags": [
+     "Análises"
+    ],
+    "summary": "Listar",
+    "operationId": "listar_api_analises_get",
+    "parameters": [
+     {
+      "name": "limite",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 50,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limite"
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 200
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PaginaDeAnalises"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Análises"
+    ],
+    "summary": "Criar",
+    "operationId": "criar_api_analises_post",
+    "parameters": [
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NovaAnalise"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnaliseNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/analises/{analise_id}": {
+   "get": {
+    "tags": [
+     "Análises"
+    ],
+    "summary": "Ver",
+    "operationId": "ver_api_analises__analise_id__get",
+    "parameters": [
+     {
+      "name": "analise_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Analise Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnaliseNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "Análises"
+    ],
+    "summary": "Renomear",
+    "operationId": "renomear_api_analises__analise_id__patch",
+    "parameters": [
+     {
+      "name": "analise_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Analise Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NovaAnalise"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnaliseNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Análises"
+    ],
+    "summary": "Apagar",
+    "description": "Apaga a análise, os PDFs, as contas, os resultados e os relatórios.",
+    "operationId": "apagar_api_analises__analise_id__delete",
+    "parameters": [
+     {
+      "name": "analise_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Analise Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/analises/{analise_id}/tarifas": {
+   "post": {
+    "tags": [
+     "Análises"
+    ],
+    "summary": "Usar Tarifas Novas",
+    "description": "Passa a usar a tabela mais recente. Resultados anteriores continuam como estavam.",
+    "operationId": "usar_tarifas_novas_api_analises__analise_id__tarifas_post",
+    "parameters": [
+     {
+      "name": "analise_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Analise Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnaliseNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/analises/{analise_id}/arquivos": {
+   "post": {
+    "tags": [
+     "Arquivos"
+    ],
+    "summary": "Enviar",
+    "description": "Recebe um PDF e põe na fila de leitura. Envie um por vez: um ruim não afeta os outros.",
+    "operationId": "enviar_api_analises__analise_id__arquivos_post",
+    "parameters": [
+     {
+      "name": "analise_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Analise Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_enviar_api_analises__analise_id__arquivos_post"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ArquivoNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/arquivos/{arquivo_id}/reprocessar": {
+   "post": {
+    "tags": [
+     "Arquivos"
+    ],
+    "summary": "Reler",
+    "description": "Lê de novo só este arquivo.",
+    "operationId": "reler_api_arquivos__arquivo_id__reprocessar_post",
+    "parameters": [
+     {
+      "name": "arquivo_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Arquivo Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/arquivos/{arquivo_id}": {
+   "delete": {
+    "tags": [
+     "Arquivos"
+    ],
+    "summary": "Apagar Arquivo",
+    "description": "Apaga o PDF, as contas lidas dele e os resultados que as usaram.",
+    "operationId": "apagar_arquivo_api_arquivos__arquivo_id__delete",
+    "parameters": [
+     {
+      "name": "arquivo_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Arquivo Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/arquivos/{arquivo_id}/original": {
+   "get": {
+    "tags": [
+     "Arquivos"
+    ],
+    "summary": "Baixar",
+    "operationId": "baixar_api_arquivos__arquivo_id__original_get",
+    "parameters": [
+     {
+      "name": "arquivo_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Arquivo Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/arquivos/{arquivo_id}/paginas/{pagina}": {
+   "get": {
+    "tags": [
+     "Arquivos"
+    ],
+    "summary": "Ver Pagina",
+    "description": "Imagem da página, para mostrar o trecho ao lado do campo.",
+    "operationId": "ver_pagina_api_arquivos__arquivo_id__paginas__pagina__get",
+    "parameters": [
+     {
+      "name": "arquivo_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Arquivo Id"
+      }
+     },
+     {
+      "name": "pagina",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Pagina"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/analises/{analise_id}/faturas": {
+   "post": {
+    "tags": [
+     "Contas de energia"
+    ],
+    "summary": "Digitar",
+    "description": "Conta digitada à mão, sem PDF.",
+    "operationId": "digitar_api_analises__analise_id__faturas_post",
+    "parameters": [
+     {
+      "name": "analise_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Analise Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NovaFatura"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FaturaNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/faturas/{fatura_id}": {
+   "get": {
+    "tags": [
+     "Contas de energia"
+    ],
+    "summary": "Ver Fatura",
+    "operationId": "ver_fatura_api_faturas__fatura_id__get",
+    "parameters": [
+     {
+      "name": "fatura_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Fatura Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FaturaNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "Contas de energia"
+    ],
+    "summary": "Corrigir",
+    "description": "Corrige ou confirma campos. Guarda valor anterior, novo, autor e data.",
+    "operationId": "corrigir_api_faturas__fatura_id__patch",
+    "parameters": [
+     {
+      "name": "fatura_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Fatura Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Correcao"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FaturaNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Contas de energia"
+    ],
+    "summary": "Apagar Fatura",
+    "operationId": "apagar_fatura_api_faturas__fatura_id__delete",
+    "parameters": [
+     {
+      "name": "fatura_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Fatura Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/faturas/{fatura_id}/mesma-unidade": {
+   "post": {
+    "tags": [
+     "Contas de energia"
+    ],
+    "summary": "Confirmar Unidade",
+    "description": "Inclui uma conta que ficou de fora porque o número da instalação não bateu.",
+    "operationId": "confirmar_unidade_api_faturas__fatura_id__mesma_unidade_post",
+    "parameters": [
+     {
+      "name": "fatura_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Fatura Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FaturaNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/faturas/{fatura_id}/linhas/{linha}": {
+   "delete": {
+    "tags": [
+     "Contas de energia"
+    ],
+    "summary": "Apagar Linha",
+    "operationId": "apagar_linha_api_faturas__fatura_id__linhas__linha__delete",
+    "parameters": [
+     {
+      "name": "fatura_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Fatura Id"
+      }
+     },
+     {
+      "name": "linha",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Linha"
+      }
+     },
+     {
+      "name": "versao",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "title": "Versao"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FaturaNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/faturas/{fatura_id}/revisoes": {
+   "get": {
+    "tags": [
+     "Contas de energia"
+    ],
+    "summary": "Ver Revisoes",
+    "description": "Últimas correções desta conta. Só a pessoa dona pode corrigir, então ela é a autora.",
+    "operationId": "ver_revisoes_api_faturas__fatura_id__revisoes_get",
+    "parameters": [
+     {
+      "name": "fatura_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Fatura Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RevisaoNaTela"
+         },
+         "title": "Response Ver Revisoes Api Faturas  Fatura Id  Revisoes Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/analises/{analise_id}/medicoes": {
+   "put": {
+    "tags": [
+     "Dados complementares"
+    ],
+    "summary": "Enviar Medicoes",
+    "description": "CSV de medições por hora, no formato de docs/medicoes.md. Substitui o anterior.",
+    "operationId": "enviar_medicoes_api_analises__analise_id__medicoes_put",
+    "parameters": [
+     {
+      "name": "analise_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Analise Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_enviar_medicoes_api_analises__analise_id__medicoes_put"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HorasRecebidas"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/analises/{analise_id}/demandas": {
+   "put": {
+    "tags": [
+     "Dados complementares"
+    ],
+    "summary": "Enviar Demandas",
+    "description": "Maior demanda na ponta e fora de ponta de cada mês. Serve para simular a Azul.",
+    "operationId": "enviar_demandas_api_analises__analise_id__demandas_put",
+    "parameters": [
+     {
+      "name": "analise_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Analise Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Demandas"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/analises/{analise_id}/resultados": {
+   "post": {
+    "tags": [
+     "Resultados"
+    ],
+    "summary": "Calcular",
+    "description": "Resultado da versão atual. Repetir o pedido devolve o mesmo resultado.",
+    "operationId": "calcular_api_analises__analise_id__resultados_post",
+    "parameters": [
+     {
+      "name": "analise_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Analise Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultadoNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/resultados/{resultado_id}": {
+   "get": {
+    "tags": [
+     "Resultados"
+    ],
+    "summary": "Ver Resultado",
+    "operationId": "ver_resultado_api_resultados__resultado_id__get",
+    "parameters": [
+     {
+      "name": "resultado_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Resultado Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultadoNaTela"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/resultados/{resultado_id}/simulacoes": {
+   "post": {
+    "tags": [
+     "Resultados"
+    ],
+    "summary": "Simular",
+    "description": "Testa uma demanda ou modalidade escolhida sobre os 12 meses do resultado.",
+    "operationId": "simular_api_resultados__resultado_id__simulacoes_post",
+    "parameters": [
+     {
+      "name": "resultado_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Resultado Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PedidoDeSimulacao"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Simulacao"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/resultados/{resultado_id}/relatorio.pdf": {
+   "get": {
+    "tags": [
+     "Resultados"
+    ],
+    "summary": "Baixar Relatorio",
+    "description": "PDF da mesma fotografia que a tela mostra.",
+    "operationId": "baixar_relatorio_api_resultados__resultado_id__relatorio_pdf_get",
+    "parameters": [
+     {
+      "name": "resultado_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Resultado Id"
+      }
+     },
+     {
+      "name": "sessao",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sessao"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Achado": {
+    "properties": {
+     "categoria": {
+      "$ref": "#/components/schemas/Categoria"
+     },
+     "causa": {
+      "$ref": "#/components/schemas/Causa"
+     },
+     "titulo": {
+      "type": "string",
+      "title": "Titulo"
+     },
+     "explicacao": {
+      "type": "string",
+      "title": "Explicacao"
+     },
+     "linhas": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Linhas"
+     },
+     "cobrado": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cobrado"
+     },
+     "esperado": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Esperado"
+     },
+     "diferenca": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Diferenca"
+     },
+     "certeza": {
+      "$ref": "#/components/schemas/Certeza"
+     },
+     "por_que": {
+      "type": "string",
+      "title": "Por Que"
+     },
+     "memoria": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Memoria"
+     },
+     "fontes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Fontes"
+     },
+     "proximo_passo": {
+      "type": "string",
+      "title": "Proximo Passo"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "categoria",
+     "causa",
+     "titulo",
+     "explicacao",
+     "linhas",
+     "cobrado",
+     "esperado",
+     "diferenca",
+     "certeza",
+     "por_que",
+     "memoria",
+     "fontes",
+     "proximo_passo"
+    ],
+    "title": "Achado"
+   },
+   "AchadoNaConta": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "competencia": {
+      "type": "string",
+      "title": "Competencia"
+     },
+     "fatura_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Fatura Id"
+     },
+     "divergencia": {
+      "type": "boolean",
+      "title": "Divergencia"
+     },
+     "achado": {
+      "$ref": "#/components/schemas/Achado"
+     },
+     "evidencias": {
+      "items": {
+       "$ref": "#/components/schemas/Evidencia"
+      },
+      "type": "array",
+      "title": "Evidencias"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "competencia",
+     "fatura_id",
+     "divergencia",
+     "achado",
+     "evidencias"
+    ],
+    "title": "AchadoNaConta"
+   },
+   "Alternativa": {
+    "properties": {
+     "contrato": {
+      "$ref": "#/components/schemas/Contrato"
+     },
+     "meses": {
+      "items": {
+       "$ref": "#/components/schemas/CustoMensal"
+      },
+      "type": "array",
+      "title": "Meses"
+     },
+     "custo_anual": {
+      "type": "string",
+      "title": "Custo Anual"
+     },
+     "diferenca_anual": {
+      "type": "string",
+      "title": "Diferenca Anual"
+     },
+     "diferenca_percentual": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Diferenca Percentual"
+     },
+     "meses_com_ultrapassagem": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Meses Com Ultrapassagem"
+     },
+     "pior_mes": {
+      "type": "string",
+      "title": "Pior Mes"
+     },
+     "deixa_de_compensar_em": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deixa De Compensar Em"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "contrato",
+     "meses",
+     "custo_anual",
+     "diferenca_anual",
+     "diferenca_percentual",
+     "meses_com_ultrapassagem",
+     "pior_mes",
+     "deixa_de_compensar_em"
+    ],
+    "title": "Alternativa"
+   },
+   "AnaliseNaTela": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "nome": {
+      "type": "string",
+      "title": "Nome"
+     },
+     "criada_em": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Criada Em"
+     },
+     "versao": {
+      "type": "integer",
+      "title": "Versao"
+     },
+     "modalidade": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modalidade"
+     },
+     "arquivos": {
+      "items": {
+       "$ref": "#/components/schemas/ArquivoNaTela"
+      },
+      "type": "array",
+      "title": "Arquivos"
+     },
+     "faturas": {
+      "items": {
+       "$ref": "#/components/schemas/FaturaNaLista"
+      },
+      "type": "array",
+      "title": "Faturas"
+     },
+     "progresso": {
+      "$ref": "#/components/schemas/Progresso"
+     },
+     "resultados": {
+      "items": {
+       "$ref": "#/components/schemas/ResultadoNaLista"
+      },
+      "type": "array",
+      "title": "Resultados"
+     },
+     "horas_de_medicao": {
+      "type": "integer",
+      "title": "Horas De Medicao"
+     },
+     "demandas_por_posto": {
+      "additionalProperties": {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      "type": "object",
+      "title": "Demandas Por Posto"
+     },
+     "tarifas_desatualizadas": {
+      "type": "boolean",
+      "title": "Tarifas Desatualizadas"
+     },
+     "tarifas_ate": {
+      "type": "string",
+      "title": "Tarifas Ate"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "nome",
+     "criada_em",
+     "versao",
+     "modalidade",
+     "arquivos",
+     "faturas",
+     "progresso",
+     "resultados",
+     "horas_de_medicao",
+     "demandas_por_posto",
+     "tarifas_desatualizadas",
+     "tarifas_ate"
+    ],
+    "title": "AnaliseNaTela"
+   },
+   "AnaliseResumida": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "nome": {
+      "type": "string",
+      "title": "Nome"
+     },
+     "criada_em": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Criada Em"
+     },
+     "meses": {
+      "type": "integer",
+      "title": "Meses"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "nome",
+     "criada_em",
+     "meses"
+    ],
+    "title": "AnaliseResumida"
+   },
+   "ArquivoNaTela": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "nome": {
+      "type": "string",
+      "title": "Nome"
+     },
+     "situacao": {
+      "type": "string",
+      "title": "Situacao"
+     },
+     "problema": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Problema"
+     },
+     "mensagem": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mensagem"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "nome",
+     "situacao",
+     "problema",
+     "mensagem"
+    ],
+    "title": "ArquivoNaTela"
+   },
+   "Body_enviar_api_analises__analise_id__arquivos_post": {
+    "properties": {
+     "arquivo": {
+      "type": "string",
+      "format": "binary",
+      "contentMediaType": "application/octet-stream",
+      "title": "Arquivo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "arquivo"
+    ],
+    "title": "Body_enviar_api_analises__analise_id__arquivos_post"
+   },
+   "Body_enviar_medicoes_api_analises__analise_id__medicoes_put": {
+    "properties": {
+     "arquivo": {
+      "type": "string",
+      "format": "binary",
+      "contentMediaType": "application/octet-stream",
+      "title": "Arquivo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "arquivo"
+    ],
+    "title": "Body_enviar_medicoes_api_analises__analise_id__medicoes_put"
+   },
+   "CampoNaTela": {
+    "properties": {
+     "linha": {
+      "type": "integer",
+      "title": "Linha"
+     },
+     "nome": {
+      "type": "string",
+      "title": "Nome"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valor"
+     },
+     "valor_lido": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valor Lido"
+     },
+     "origem": {
+      "type": "string",
+      "title": "Origem"
+     },
+     "pagina": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pagina"
+     },
+     "trecho": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Trecho"
+     },
+     "caixa": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Caixa"
+     },
+     "revisar": {
+      "type": "boolean",
+      "title": "Revisar"
+     },
+     "motivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Motivo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "linha",
+     "nome",
+     "valor",
+     "valor_lido",
+     "origem",
+     "pagina",
+     "trecho",
+     "caixa",
+     "revisar",
+     "motivo"
+    ],
+    "title": "CampoNaTela"
+   },
+   "Categoria": {
+    "type": "string",
+    "enum": [
+     "LEITURA",
+     "SOMA",
+     "TARIFA",
+     "COBRANCA",
+     "DADO_INSUFICIENTE",
+     "FORA_DO_ESCOPO"
+    ],
+    "title": "Categoria"
+   },
+   "Causa": {
+    "type": "string",
+    "enum": [
+     "SOMA_DIFERENTE",
+     "DUPLICIDADE",
+     "POSTO_TROCADO",
+     "VIGENCIA_ERRADA",
+     "TARIFA_ERRADA",
+     "QUANTIDADE_ERRADA",
+     "ULTRAPASSAGEM_INDEVIDA",
+     "ULTRAPASSAGEM_ERRADA",
+     "IMPOSTO_EM_DOBRO",
+     "IMPOSTO_ERRADO",
+     "CREDITO_INVERTIDO",
+     "VALOR_ERRADO",
+     "ITEM_SEM_BASE",
+     "ITEM_AUSENTE",
+     "SEM_VERIFICACAO"
+    ],
+    "title": "Causa"
+   },
+   "Cenario": {
+    "properties": {
+     "aumento_consumo": {
+      "type": "string",
+      "title": "Aumento Consumo"
+     },
+     "aumento_demanda": {
+      "type": "string",
+      "title": "Aumento Demanda"
+     },
+     "custo_atual": {
+      "type": "string",
+      "title": "Custo Atual"
+     },
+     "custo_alternativa": {
+      "type": "string",
+      "title": "Custo Alternativa"
+     },
+     "diferenca": {
+      "type": "string",
+      "title": "Diferenca"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "aumento_consumo",
+     "aumento_demanda",
+     "custo_atual",
+     "custo_alternativa",
+     "diferenca"
+    ],
+    "title": "Cenario"
+   },
+   "Certeza": {
+    "type": "string",
+    "enum": [
+     "ALTA",
+     "MEDIA",
+     "BAIXA"
+    ],
+    "title": "Certeza"
+   },
+   "ContaConferida": {
+    "properties": {
+     "fatura_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Fatura Id"
+     },
+     "arquivo_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Arquivo Id"
+     },
+     "arquivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Arquivo"
+     },
+     "versao": {
+      "type": "integer",
+      "title": "Versao"
+     },
+     "competencia": {
+      "type": "string",
+      "title": "Competencia"
+     },
+     "leitura_anterior": {
+      "type": "string",
+      "title": "Leitura Anterior"
+     },
+     "leitura_atual": {
+      "type": "string",
+      "title": "Leitura Atual"
+     },
+     "total_impresso": {
+      "type": "string",
+      "title": "Total Impresso"
+     },
+     "soma_lancamentos": {
+      "type": "string",
+      "title": "Soma Lancamentos"
+     },
+     "diferenca_soma": {
+      "type": "string",
+      "title": "Diferenca Soma"
+     },
+     "total_esperado": {
+      "type": "string",
+      "title": "Total Esperado"
+     },
+     "verificado": {
+      "type": "string",
+      "title": "Verificado"
+     },
+     "transcrito": {
+      "type": "string",
+      "title": "Transcrito"
+     },
+     "parcial": {
+      "type": "boolean",
+      "title": "Parcial"
+     },
+     "demanda_medida": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/Posto"
+      },
+      "type": "object",
+      "title": "Demanda Medida"
+     },
+     "demanda_contratada": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/Posto"
+      },
+      "type": "object",
+      "title": "Demanda Contratada"
+     },
+     "linhas": {
+      "items": {
+       "$ref": "#/components/schemas/LinhaConferida"
+      },
+      "type": "array",
+      "title": "Linhas"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "fatura_id",
+     "arquivo_id",
+     "arquivo",
+     "versao",
+     "competencia",
+     "leitura_anterior",
+     "leitura_atual",
+     "total_impresso",
+     "soma_lancamentos",
+     "diferenca_soma",
+     "total_esperado",
+     "verificado",
+     "transcrito",
+     "parcial",
+     "demanda_medida",
+     "demanda_contratada",
+     "linhas"
+    ],
+    "title": "ContaConferida"
+   },
+   "Conteudo": {
+    "properties": {
+     "formato": {
+      "type": "integer",
+      "title": "Formato"
+     },
+     "gerado_em": {
+      "type": "string",
+      "title": "Gerado Em"
+     },
+     "nome": {
+      "type": "string",
+      "title": "Nome"
+     },
+     "distribuidora": {
+      "type": "string",
+      "title": "Distribuidora"
+     },
+     "subgrupo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Subgrupo"
+     },
+     "modalidade": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modalidade"
+     },
+     "versao_regras": {
+      "type": "string",
+      "title": "Versao Regras"
+     },
+     "tarifas": {
+      "$ref": "#/components/schemas/TarifasUsadas"
+     },
+     "meses_conferidos": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Meses Conferidos"
+     },
+     "meses_ausentes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Meses Ausentes"
+     },
+     "pendentes": {
+      "items": {
+       "$ref": "#/components/schemas/Pendente"
+      },
+      "type": "array",
+      "title": "Pendentes"
+     },
+     "resumo": {
+      "$ref": "#/components/schemas/Resumo"
+     },
+     "achados": {
+      "items": {
+       "$ref": "#/components/schemas/AchadoNaConta"
+      },
+      "type": "array",
+      "title": "Achados"
+     },
+     "contas": {
+      "items": {
+       "$ref": "#/components/schemas/ContaConferida"
+      },
+      "type": "array",
+      "title": "Contas"
+     },
+     "simulacao": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Simulacao"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "simulacao_indisponivel": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Simulacao Indisponivel"
+     },
+     "limitacoes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Limitacoes"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "formato",
+     "gerado_em",
+     "nome",
+     "distribuidora",
+     "subgrupo",
+     "modalidade",
+     "versao_regras",
+     "tarifas",
+     "meses_conferidos",
+     "meses_ausentes",
+     "pendentes",
+     "resumo",
+     "achados",
+     "contas",
+     "simulacao",
+     "simulacao_indisponivel",
+     "limitacoes"
+    ],
+    "title": "Conteudo"
+   },
+   "Contrato": {
+    "properties": {
+     "modalidade": {
+      "$ref": "#/components/schemas/Modalidade"
+     },
+     "demanda": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/Posto"
+      },
+      "type": "object",
+      "title": "Demanda"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "modalidade",
+     "demanda"
+    ],
+    "title": "Contrato"
+   },
+   "Correcao": {
+    "properties": {
+     "versao": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Versao"
+     },
+     "campos": {
+      "items": {
+       "$ref": "#/components/schemas/Mudanca"
+      },
+      "type": "array",
+      "maxItems": 1500,
+      "minItems": 1,
+      "title": "Campos"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "versao",
+     "campos"
+    ],
+    "title": "Correcao"
+   },
+   "Credenciais": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "maxLength": 254,
+      "title": "Email"
+     },
+     "senha": {
+      "type": "string",
+      "maxLength": 200,
+      "title": "Senha"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "email",
+     "senha"
+    ],
+    "title": "Credenciais"
+   },
+   "CustoMensal": {
+    "properties": {
+     "competencia": {
+      "type": "string",
+      "title": "Competencia"
+     },
+     "custo": {
+      "type": "string",
+      "title": "Custo"
+     },
+     "ultrapassagem": {
+      "type": "string",
+      "title": "Ultrapassagem"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "competencia",
+     "custo",
+     "ultrapassagem"
+    ],
+    "title": "CustoMensal"
+   },
+   "Demandas": {
+    "properties": {
+     "meses": {
+      "patternProperties": {
+       "^20\\d{2}-(0[1-9]|1[0-2])$": {
+        "$ref": "#/components/schemas/MaximasDoMes"
+       }
+      },
+      "type": "object",
+      "maxProperties": 60,
+      "title": "Meses"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "meses"
+    ],
+    "title": "Demandas"
+   },
+   "Eu": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "title": "Email"
+     }
+    },
+    "type": "object",
+    "required": [
+     "email"
+    ],
+    "title": "Eu"
+   },
+   "Evidencia": {
+    "properties": {
+     "linha": {
+      "type": "integer",
+      "title": "Linha"
+     },
+     "pagina": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pagina"
+     },
+     "trecho": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Trecho"
+     },
+     "caixa": {
+      "anyOf": [
+       {
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array",
+        "maxItems": 4,
+        "minItems": 4
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Caixa"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "linha",
+     "pagina",
+     "trecho",
+     "caixa"
+    ],
+    "title": "Evidencia",
+    "description": "Onde a linha está no PDF. Conta digitada não tem página."
+   },
+   "Exclusao": {
+    "properties": {
+     "senha": {
+      "type": "string",
+      "maxLength": 200,
+      "title": "Senha"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "senha"
+    ],
+    "title": "Exclusao"
+   },
+   "FaturaNaLista": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "arquivo_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Arquivo Id"
+     },
+     "competencia": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Competencia"
+     },
+     "situacao": {
+      "type": "string",
+      "title": "Situacao"
+     },
+     "motivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Motivo"
+     },
+     "origem": {
+      "type": "string",
+      "title": "Origem"
+     },
+     "a_conferir": {
+      "type": "integer",
+      "title": "A Conferir"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "arquivo_id",
+     "competencia",
+     "situacao",
+     "motivo",
+     "origem",
+     "a_conferir"
+    ],
+    "title": "FaturaNaLista"
+   },
+   "FaturaNaTela": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "analise_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Analise Id"
+     },
+     "arquivo_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Arquivo Id"
+     },
+     "pagina": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pagina"
+     },
+     "competencia": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Competencia"
+     },
+     "situacao": {
+      "type": "string",
+      "title": "Situacao"
+     },
+     "motivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Motivo"
+     },
+     "origem": {
+      "type": "string",
+      "title": "Origem"
+     },
+     "versao": {
+      "type": "integer",
+      "title": "Versao"
+     },
+     "campos": {
+      "items": {
+       "$ref": "#/components/schemas/CampoNaTela"
+      },
+      "type": "array",
+      "title": "Campos"
+     },
+     "problemas": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Problemas"
+     },
+     "soma": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Soma"
+     },
+     "total": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total"
+     },
+     "diferenca": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Diferenca"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "analise_id",
+     "arquivo_id",
+     "pagina",
+     "competencia",
+     "situacao",
+     "motivo",
+     "origem",
+     "versao",
+     "campos",
+     "problemas",
+     "soma",
+     "total",
+     "diferenca"
+    ],
+    "title": "FaturaNaTela"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "HorasRecebidas": {
+    "properties": {
+     "horas": {
+      "type": "integer",
+      "title": "Horas"
+     }
+    },
+    "type": "object",
+    "required": [
+     "horas"
+    ],
+    "title": "HorasRecebidas"
+   },
+   "LinhaConferida": {
+    "properties": {
+     "linha": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Linha"
+     },
+     "nome": {
+      "type": "string",
+      "title": "Nome"
+     },
+     "descricao": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Descricao"
+     },
+     "cobrado": {
+      "type": "string",
+      "title": "Cobrado"
+     },
+     "esperado": {
+      "type": "string",
+      "title": "Esperado"
+     },
+     "diferenca": {
+      "type": "string",
+      "title": "Diferenca"
+     },
+     "situacao": {
+      "$ref": "#/components/schemas/Situacao"
+     },
+     "motivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Motivo"
+     },
+     "memoria": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Memoria"
+     },
+     "fontes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Fontes"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "linha",
+     "nome",
+     "descricao",
+     "cobrado",
+     "esperado",
+     "diferenca",
+     "situacao",
+     "motivo",
+     "memoria",
+     "fontes"
+    ],
+    "title": "LinhaConferida"
+   },
+   "MaximasDoMes": {
+    "properties": {
+     "PONTA": {
+      "type": "string",
+      "pattern": "^\\d{1,6}(\\.\\d{1,3})?$",
+      "title": "Ponta"
+     },
+     "FORA_PONTA": {
+      "type": "string",
+      "pattern": "^\\d{1,6}(\\.\\d{1,3})?$",
+      "title": "Fora Ponta"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "PONTA",
+     "FORA_PONTA"
+    ],
+    "title": "MaximasDoMes"
+   },
+   "Modalidade": {
+    "type": "string",
+    "enum": [
+     "VERDE",
+     "AZUL"
+    ],
+    "title": "Modalidade"
+   },
+   "Mudanca": {
+    "properties": {
+     "linha": {
+      "type": "integer",
+      "maximum": 60.0,
+      "minimum": 0.0,
+      "title": "Linha"
+     },
+     "nome": {
+      "type": "string",
+      "maxLength": 60,
+      "title": "Nome"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valor"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "linha",
+     "nome",
+     "valor"
+    ],
+    "title": "Mudanca"
+   },
+   "NovaAnalise": {
+    "properties": {
+     "nome": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Nome",
+      "default": "Minhas contas"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "NovaAnalise"
+   },
+   "NovaFatura": {
+    "properties": {
+     "campos": {
+      "items": {
+       "$ref": "#/components/schemas/Mudanca"
+      },
+      "type": "array",
+      "maxItems": 1500,
+      "minItems": 1,
+      "title": "Campos"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "campos"
+    ],
+    "title": "NovaFatura"
+   },
+   "PaginaDeAnalises": {
+    "properties": {
+     "itens": {
+      "items": {
+       "$ref": "#/components/schemas/AnaliseResumida"
+      },
+      "type": "array",
+      "title": "Itens"
+     },
+     "proximo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Proximo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "itens",
+     "proximo"
+    ],
+    "title": "PaginaDeAnalises"
+   },
+   "PedidoDeSimulacao": {
+    "properties": {
+     "modalidade": {
+      "type": "string",
+      "enum": [
+       "VERDE",
+       "AZUL"
+      ],
+      "title": "Modalidade"
+     },
+     "demanda": {
+      "additionalProperties": {
+       "type": "string",
+       "pattern": "^\\d{1,6}(\\.\\d{1,3})?$"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/Posto"
+      },
+      "type": "object",
+      "maxProperties": 2,
+      "minProperties": 1,
+      "title": "Demanda"
+     },
+     "aumentos": {
+      "items": {
+       "type": "string",
+       "pattern": "^\\d{1,3}(\\.\\d)?$"
+      },
+      "type": "array",
+      "maxItems": 4,
+      "minItems": 1,
+      "title": "Aumentos",
+      "default": [
+       "5",
+       "10",
+       "20"
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "modalidade",
+     "demanda"
+    ],
+    "title": "PedidoDeSimulacao"
+   },
+   "Pendente": {
+    "properties": {
+     "fatura_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Fatura Id"
+     },
+     "competencia": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Competencia"
+     },
+     "situacao": {
+      "type": "string",
+      "title": "Situacao"
+     },
+     "motivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Motivo"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "fatura_id",
+     "competencia",
+     "situacao",
+     "motivo"
+    ],
+    "title": "Pendente"
+   },
+   "Posto": {
+    "type": "string",
+    "enum": [
+     "PONTA",
+     "FORA_PONTA",
+     "UNICO"
+    ],
+    "title": "Posto"
+   },
+   "Progresso": {
+    "properties": {
+     "recebidos": {
+      "type": "integer",
+      "title": "Recebidos"
+     },
+     "necessarios": {
+      "type": "integer",
+      "title": "Necessarios"
+     },
+     "ausentes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Ausentes"
+     },
+     "ano_completo": {
+      "type": "boolean",
+      "title": "Ano Completo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "recebidos",
+     "necessarios",
+     "ausentes",
+     "ano_completo"
+    ],
+    "title": "Progresso"
+   },
+   "ResultadoNaLista": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "numero": {
+      "type": "integer",
+      "title": "Numero"
+     },
+     "criado_em": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Criado Em"
+     },
+     "atual": {
+      "type": "boolean",
+      "title": "Atual"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "numero",
+     "criado_em",
+     "atual"
+    ],
+    "title": "ResultadoNaLista"
+   },
+   "ResultadoNaTela": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "analise_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Analise Id"
+     },
+     "numero": {
+      "type": "integer",
+      "title": "Numero"
+     },
+     "criado_em": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Criado Em"
+     },
+     "atual": {
+      "type": "boolean",
+      "title": "Atual"
+     },
+     "codigo": {
+      "type": "string",
+      "title": "Codigo"
+     },
+     "conteudo": {
+      "$ref": "#/components/schemas/Conteudo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "analise_id",
+     "numero",
+     "criado_em",
+     "atual",
+     "codigo",
+     "conteudo"
+    ],
+    "title": "ResultadoNaTela"
+   },
+   "Resumo": {
+    "properties": {
+     "divergencias": {
+      "type": "integer",
+      "title": "Divergencias"
+     },
+     "a_mais": {
+      "type": "string",
+      "title": "A Mais"
+     },
+     "a_menos": {
+      "type": "string",
+      "title": "A Menos"
+     },
+     "sem_verificacao": {
+      "type": "integer",
+      "title": "Sem Verificacao"
+     },
+     "valor_sem_verificacao": {
+      "type": "string",
+      "title": "Valor Sem Verificacao"
+     },
+     "total_impresso": {
+      "type": "string",
+      "title": "Total Impresso"
+     },
+     "verificado_percentual": {
+      "type": "string",
+      "title": "Verificado Percentual"
+     },
+     "proximo_passo": {
+      "type": "string",
+      "title": "Proximo Passo"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "divergencias",
+     "a_mais",
+     "a_menos",
+     "sem_verificacao",
+     "valor_sem_verificacao",
+     "total_impresso",
+     "verificado_percentual",
+     "proximo_passo"
+    ],
+    "title": "Resumo"
+   },
+   "RevisaoNaTela": {
+    "properties": {
+     "linha": {
+      "type": "integer",
+      "title": "Linha"
+     },
+     "nome": {
+      "type": "string",
+      "title": "Nome"
+     },
+     "valor_anterior": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valor Anterior"
+     },
+     "valor_novo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valor Novo"
+     },
+     "feita_em": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Feita Em"
+     }
+    },
+    "type": "object",
+    "required": [
+     "linha",
+     "nome",
+     "valor_anterior",
+     "valor_novo",
+     "feita_em"
+    ],
+    "title": "RevisaoNaTela"
+   },
+   "Simulacao": {
+    "properties": {
+     "referencia": {
+      "$ref": "#/components/schemas/Alternativa"
+     },
+     "alternativas": {
+      "items": {
+       "$ref": "#/components/schemas/Alternativa"
+      },
+      "type": "array",
+      "title": "Alternativas"
+     },
+     "melhor": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Alternativa"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "comparada": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Alternativa"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "cenarios": {
+      "items": {
+       "$ref": "#/components/schemas/Cenario"
+      },
+      "type": "array",
+      "title": "Cenarios"
+     },
+     "modalidades_nao_simuladas": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Modalidades Nao Simuladas"
+     },
+     "premissas": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Premissas"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "referencia",
+     "alternativas",
+     "melhor",
+     "comparada",
+     "cenarios",
+     "modalidades_nao_simuladas",
+     "premissas"
+    ],
+    "title": "Simulacao"
+   },
+   "Situacao": {
+    "type": "string",
+    "enum": [
+     "VERIFICADO",
+     "PARCIAL",
+     "TRANSCRITO",
+     "NAO_VERIFICAVEL"
+    ],
+    "title": "Situacao"
+   },
+   "TarifasUsadas": {
+    "properties": {
+     "versao_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Versao Id"
+     },
+     "hash_tarifas": {
+      "type": "string",
+      "title": "Hash Tarifas"
+     },
+     "hash_bandeiras": {
+      "type": "string",
+      "title": "Hash Bandeiras"
+     },
+     "gerado_em": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gerado Em"
+     },
+     "vigente_ate": {
+      "type": "string",
+      "title": "Vigente Ate"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "versao_id",
+     "hash_tarifas",
+     "hash_bandeiras",
+     "gerado_em",
+     "vigente_ate"
+    ],
+    "title": "TarifasUsadas"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}
