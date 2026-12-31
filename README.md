@@ -60,6 +60,23 @@ flowchart LR
   C --> E[Baixar relatório em PDF]
 ```
 
+### Onde entra o modelo de linguagem
+
+Regras leem o formato conhecido. Quando falta um dado essencial ou a lista de cobranças, um modelo local (`qwen3:8b`)
+lê o texto da página e preenche só o que está vazio. Ele não calcula nem decide se há erro, o que ele escreve precisa estar
+impresso na página, e a pessoa confere tudo. Vem desligado.
+
+Medimos os dois em 10 contas reais que o modelo não tinha visto:
+
+| | Campos certos | Tempo por conta |
+|---|---:|---:|
+| Regras | 344 de 344 (100%) | menos de 1 s no PDF com texto |
+| Modelo local | 329 de 344 (95,6%) | 24 a 41 s numa RTX 3060 |
+
+Ele erra mais nas datas de leitura, e numa das contas trocou uma linha de energia reativa por números do histórico.
+Por isso as regras vêm primeiro e nada do modelo é liberado sozinho.
+[Resultados por campo, tentativas do ajuste e limites](docs/avaliacao-modelo.md).
+
 ## Como rodar
 
 Precisa do Docker com Compose. Na pasta do projeto, crie o arquivo de configuração:
@@ -116,7 +133,7 @@ Sem Tesseract instalado, três testes de imagem são pulados; na CI eles rodam.
 | Entender as fórmulas e fontes | [Regras](docs/regras.md) |
 | Conferir energia reativa | [Medições por hora](docs/medicoes.md) |
 | Integrar | [API](docs/api.md), [OpenAPI](docs/openapi.json) |
-| Saber o que foi provado e o que falta | [Aceite](docs/aceite.md), [avaliação do leitor](docs/avaliacao-leitor.md) |
+| Saber o que foi provado e o que falta | [Aceite](docs/aceite.md), [avaliação do leitor](docs/avaliacao-leitor.md), [modelo contra regras](docs/avaliacao-modelo.md) |
 | Segurança e dados pessoais | [Segurança](docs/seguranca.md), [dados pessoais](docs/dados-pessoais.md) |
 | Decisões técnicas | [ADRs](docs/adr/) |
 

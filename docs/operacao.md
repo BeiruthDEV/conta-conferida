@@ -39,7 +39,9 @@ O que foi apagado por uma pessoa continua nos backups antigos. Apague-os em até
 
 ## Modelo local (opcional)
 
-Serve só para sugerir o tipo de uma linha com descrição desconhecida. Sem ele, a linha vai para conferência. Nada sai da máquina.
+Faz duas coisas: sugere o tipo de uma linha com descrição desconhecida e, quando as regras deixam dados essenciais ou as
+cobranças sem ler, preenche o que falta. Tudo vai para conferência. Sem ele, a pessoa digita. Nada sai da máquina.
+Acerto e erros medidos em [avaliacao-modelo.md](avaliacao-modelo.md).
 
 ```sh
 docker compose --profile modelo up -d modelo
@@ -47,7 +49,14 @@ docker compose exec modelo ollama pull qwen3:8b
 ```
 
 São cerca de 5 GB. Depois, no `.env`, tire o `#` de `MODELO_URL` e rode `docker compose up -d`.
-Sem placa de vídeo, cada pergunta leva dezenas de segundos. Se o modelo cair ou responder errado, o lote continua sem ele.
+Com placa NVIDIA, suba usando também `compose.gpu.yaml`. Medimos de 24 a 41 s por conta numa RTX 3060.
+
+```sh
+docker compose -f compose.yaml -f compose.gpu.yaml --profile modelo up -d
+```
+
+Sem placa de vídeo é bem mais lento, e não medimos quanto. Se uma pergunta passar de `MODELO_TEMPO_S` (120 s), o modelo cair
+ou responder errado, o lote continua sem ele.
 
 ## Publicar em um servidor
 

@@ -110,5 +110,6 @@ Capturas, só com dados fictícios: [inicial](telas/inicio.png), [conferir](tela
 - As alíquotas de ICMS, PIS e Cofins são as declaradas na conta.
 - Iluminação pública conferida só no município do Rio, até 12/2025, com exceções listadas em [regras.md](regras.md).
 - Para simular a Azul a partir da Verde, falta a demanda máxima de cada posto, que a conta Verde não traz.
-- O modelo de linguagem é opcional, roda no próprio computador e só sugere o nome de linhas desconhecidas. Desligado, elas vão para revisão.
+- O modelo de linguagem é opcional e roda no próprio computador. Sugere o tipo de linhas desconhecidas e preenche o que as
+  regras não leram, sempre para revisão ([medição](avaliacao-modelo.md): 95,6% contra 100% das regras). Desligado por padrão.
 - A biblioteca Pillow tem um aviso de segurança sem correção publicada, numa função que não usamos ([seguranca.md](seguranca.md)).
